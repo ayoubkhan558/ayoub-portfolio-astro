@@ -72,8 +72,27 @@
   }
 }
 
-.about-hero .small-note {
-  margin-top: 22px;
+.about-hero__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.about-hero__details dt {
+  margin-bottom: var(--space-2);
+  color: var(--muted-foreground);
+  font: 500 var(--caption-font-size) var(--font-mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.about-hero__details dd {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--body-font-size);
 }
 
 .timeline {

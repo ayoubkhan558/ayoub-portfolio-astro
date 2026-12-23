@@ -1,0 +1,49 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import PointerFeedback from '../../components/effects/PointerFeedback.astro';
+type DemoModule = { default: AstroComponentFactory; title: string };
+export function getStaticPaths() {
+  const demos = Object.entries(import.meta.glob<DemoModule>('../../components/portfolio-lab/*.astro', { eager: true }))
+    .map(([path,module])=>({
+      slug:path.split('/').at(-1)!.replace('.astro',''),
+      title:module.title,
+      Demo:module.default,
+    }))
+    .sort((a,b)=>a.slug.localeCompare(b.slug));
+  return [
+    { params:{demo:undefined}, props:{demos, entry:undefined} },
+    ...demos.map(entry=>({params:{demo:entry.slug},props:{demos,entry}})),
+  ];
+}
+const {demos,entry}=Astro.props;
+const Demo=entry?.Demo;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>{entry?.title ?? 'Portfolio lab'} | Muhammad Ayoub</title>
+</head>
+<body>
+<main id="home">
+<a href={entry?'/portfolio-lab/':'/'}>{entry?'All experiments':'Portfolio home'}</a>
+<PointerFeedback inline />
+{Demo ? <Demo /> : <><h1>Portfolio lab</h1><ol>{demos.map(demo=><li><a href={`/portfolio-lab/${demo.slug}/`}>{demo.title}</a></li>)}</ol></>}
+</main>
+</body>
+</html>
+<style is:global>
+:root {color-scheme: light dark;--surface:#f4f8f7;--ink:#163044;--accent:#125c61;font-family:system-ui,sans-serif;}
+@media(prefers-color-scheme:dark){:root{--surface:#102234;--ink:#eaf5f1;--accent:#a0ebcd;}}
+* {box-sizing:border-box;}
+body {margin:0;background:var(--surface);color:var(--ink);}
+main {width:min(100% - 2rem,70rem);margin:1.5rem auto 4rem;}
+h1 {font-size:clamp(2rem,7vw,4.5rem);line-height:1.05;}
+a {color:var(--accent);}
+button,select {font:inherit;cursor:pointer;border:1px solid currentColor;border-radius:.45rem;padding:.5rem .7rem;}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #de9b39;outline-offset:3px;}
+label {display:inline-flex;align-items:center;gap:.5rem;margin:.25rem .5rem .25rem 0;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+</style>

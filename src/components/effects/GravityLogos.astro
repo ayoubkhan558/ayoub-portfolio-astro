@@ -61,7 +61,6 @@ const logos = keys.map((key) => tools[key]).filter((tool) => tool?.logo);
 ---
 
 <div data-gravity-demo>
-  <button type="button" class="button button--outline" data-gravity-toggle aria-pressed="false" aria-controls="gravity-skill-logos" hidden>Animate skill logos</button>
   <ul
     id="gravity-skill-logos"
     class="gravity-logos"
@@ -84,31 +83,21 @@ const logos = keys.map((key) => tools[key]).filter((tool) => tool?.logo);
   </ul>
 </div>
 
-<style>
-  [data-gravity-toggle][hidden] { display: none; }
-</style>
-
 <script>
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-  for (const demo of document.querySelectorAll<HTMLElement>("[data-gravity-demo]")) {
-    const stage = demo.querySelector<HTMLElement>("[data-gravity-logos]");
-    const toggle = demo.querySelector<HTMLButtonElement>("[data-gravity-toggle]");
-    if (!stage || !toggle) continue;
+  for (const stage of document.querySelectorAll<HTMLElement>("[data-gravity-logos]")) {
     let stop: (() => void) | undefined;
-    let enabled = false;
     let inView = false;
-    const motionButton = toggle;
 
     async function start() {
-      if (!enabled || reduced.matches || !inView || stop) return;
+      if (reduced.matches || !inView || stop) return;
       try {
         const { startGravityLogos } = await import("./gravityLogoPhysics");
-        if (!enabled || reduced.matches || !inView || stop) return;
-        stop = startGravityLogos(stage!);
+        if (reduced.matches || !inView || stop) return;
+        stop = startGravityLogos(stage);
       } catch {
-        enabled = false;
-        motionButton.setAttribute("aria-pressed", "false");
+        // Keep the static logo list if the physics bundle cannot load.
       }
     }
 
@@ -123,22 +112,10 @@ const logos = keys.map((key) => tools[key]).filter((tool) => tool?.logo);
       else stopAnimation();
     }).observe(stage);
 
-    function syncMotionPreference() {
-      motionButton.hidden = reduced.matches;
-      if (reduced.matches) {
-        enabled = false;
-        motionButton.setAttribute("aria-pressed", "false");
-        stopAnimation();
-      }
-    }
-
-    toggle.addEventListener("click", () => {
-      enabled = !enabled;
-      toggle.setAttribute("aria-pressed", String(enabled));
-      if (enabled) void start();
-      else stopAnimation();
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) stopAnimation();
+      else void start();
     });
-    reduced.addEventListener("change", syncMotionPreference);
-    syncMotionPreference();
   }
 </script>
+

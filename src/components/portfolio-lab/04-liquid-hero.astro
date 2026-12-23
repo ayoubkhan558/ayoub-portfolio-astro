@@ -1,0 +1,84 @@
+---
+export const title = 'Liquid hero';
+---
+<section class="liquid">
+<canvas aria-hidden="true"></canvas>
+<div><h1>Muhammad Ayoub</h1><p>Bricks Builder, WordPress and Next.js developer, SEO specialist</p><a href="/projects/">View work</a> · <a href="/contact/">Get in touch</a></div>
+</section>
+<style>
+.liquid {position:relative;min-height:75svh;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#0c3145,#00565b,#365f76);border-radius:1rem;overflow:hidden;color:white;}
+canvas {position:absolute;width:100%;height:100%;inset:0;}
+.liquid div {position:relative;background:#102a41dd;padding:clamp(1rem,4vw,3rem);border-radius:1rem;margin:1rem;}
+a {color:#b5ffe2;}
+</style>
+<script>
+const canvas=document.querySelector<HTMLCanvasElement>('.liquid canvas');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function init(canvas: HTMLCanvasElement) {
+  const gl=canvas.getContext('webgl',{alpha:false});
+  if(!gl || motion.matches) return;
+  function shader(type:number,source:string) {
+    const shader=gl!.createShader(type)!;
+    gl!.shaderSource(shader,source);
+    gl!.compileShader(shader);
+    return shader;
+  }
+  const program=gl.createProgram()!;
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
+    precision mediump float;
+    uniform vec2 size, pointer;
+    uniform float t, wave;
+    void main(){
+      vec2 uv=gl_FragCoord.xy/size;
+      vec2 q=uv*5.;
+      float d=distance(uv,pointer);
+      q += .4*sin(q.yx*2.+t*.5)+exp(-8.*d)*.8;
+      float f=.5+.5*sin(q.x+q.y+sin(q.x*2.-t)+sin(q.y*3.+t*.6)*.6);
+      f+=.12*sin(d*46.-wave*11.)*exp(-wave*2.);
+      vec3 c=mix(vec3(.025,.13,.23),vec3(.12,.55,.53),clamp(f,0.,1.));
+      c=mix(c,vec3(.55,.72,.68),smoothstep(.8,1.,f)*.7);
+      gl_FragColor=vec4(c,1.);
+    }
+  `));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const position=gl.getAttribLocation(program,'p');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+  const size=gl.getUniformLocation(program,'size'), pointer=gl.getUniformLocation(program,'pointer');
+  const time=gl.getUniformLocation(program,'t'), wave=gl.getUniformLocation(program,'wave');
+  let x=.5,y=.5,pressed=-10000, frame=0;
+  let visible=false;
+  canvas.parentElement!.addEventListener('pointermove',event=>{
+    const rect=canvas.getBoundingClientRect();
+    x=(event.clientX-rect.left)/rect.width;
+    y=1-(event.clientY-rect.top)/rect.height;
+  });
+  canvas.parentElement!.addEventListener('pointerdown',()=>{pressed=performance.now();});
+  function paint(now:number) {
+    frame=0;
+    if(!visible || document.hidden || motion.matches) return;
+    const scale=Math.min(devicePixelRatio,2)*(canvas.clientWidth<650?.75:1);
+    const width=Math.max(1,Math.round(canvas.clientWidth*scale));
+    const height=Math.max(1,Math.round(canvas.clientHeight*scale));
+    if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
+    gl!.viewport(0,0,width,height);
+    gl!.uniform2f(size,width,height);
+    gl!.uniform2f(pointer,x,y);
+    gl!.uniform1f(time,now/1000);
+    gl!.uniform1f(wave,(now-pressed)/1000);
+    gl!.drawArrays(gl!.TRIANGLES,0,3);
+    frame=requestAnimationFrame(paint);
+  }
+  function resume(){if(!frame) frame=requestAnimationFrame(paint);}
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume();}).observe(canvas);
+  document.addEventListener('visibilitychange',resume);
+  motion.addEventListener('change',()=>{canvas.style.visibility=motion.matches?'hidden':'';resume();});
+}
+if(canvas) init(canvas);
+</script>

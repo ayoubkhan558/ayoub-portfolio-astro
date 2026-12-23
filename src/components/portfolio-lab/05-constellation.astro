@@ -1,0 +1,42 @@
+---
+export const title = 'Skills constellation';
+---
+<section data-constellation>
+<h1>Skills constellation</h1>
+<div class="filters">{['All','Site building','Front end','Search and speed','Tools'].map((label,i)=><button data-group={i-1} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+<div class="sphere">
+{['Bricks Builder','WordPress','PHP','WooCommerce','React','Next.js','JavaScript','TypeScript','CSS','Tailwind CSS','Three.js','GSAP','SEO','Technical SEO','Core Web Vitals','Schema markup','Keyword research','Figma','Git'].map((name,i)=><button data-skill={i} style={`--x:${10+(i%4)*26}%;--y:${8+Math.floor(i/4)*20}%;--z:${Math.sin(i*2.4)*75}px`}>{name}</button>)}
+</div>
+<p aria-live="polite">Select a skill to see related tools.</p>
+</section>
+<style>
+.filters {display:flex;flex-wrap:wrap;gap:.4rem;}
+.sphere {position:relative;min-height:23rem;perspective:850px;background:radial-gradient(ellipse,#234e63,#102a41);border-radius:50%;margin:2rem 0;}
+.sphere button {position:absolute;left:var(--x);top:var(--y);transform:translate(-32%,-50%) translateZ(var(--z));max-width:25%;font-size:clamp(.65rem,2vw,1rem);background:#d0f2e4;color:#173749;border-radius:2rem;box-shadow:0 0 1.2rem #65d5b366;}
+.sphere button[data-dim] {opacity:.43;}
+.sphere button[aria-pressed=true] {background:#ffe3a1;}
+</style>
+<script>
+const component=document.querySelector('[data-constellation]');
+if(component){
+  const nodes=[...component.querySelectorAll<HTMLButtonElement>('[data-skill]')];
+  const groups=[...component.querySelectorAll<HTMLButtonElement>('[data-group]')];
+  const group=(index:number)=>index<4?0:index<12?1:index<17?2:3;
+  const links=[[0,1],[0,8],[0,17],[1,2],[1,3],[1,13],[4,5],[4,6],[4,7],[4,10],[5,14],[5,15],[6,11],[7,18],[8,9],[8,14],[12,13],[12,16],[13,14],[13,15],[17,8]];
+  nodes.forEach((node,i)=>node.onclick=()=>{
+    const related=links.filter(pair=>pair.includes(i)).map(pair=>pair.find(index=>index!==i)!);
+    groups.forEach(button=>button.setAttribute('aria-pressed','false'));
+    nodes.forEach((button,j)=>{
+      button.toggleAttribute('data-dim',j!==i && !related.includes(j));
+      button.setAttribute('aria-pressed',String(j===i));
+    });
+    component.querySelector('p')!.textContent=node.textContent+' pairs with '+related.map(index=>nodes[index].textContent).join(', ')+'.';
+  });
+  groups.forEach(button=>button.onclick=()=>{
+    const selected=Number(button.dataset.group);
+    groups.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    nodes.forEach((node,i)=>{node.toggleAttribute('data-dim',selected>=0 && group(i)!==selected);node.removeAttribute('aria-pressed');});
+    component.querySelector('p')!.textContent=selected<0?'Select a skill to see related tools.':button.textContent+' skills highlighted.';
+  });
+}
+</script>

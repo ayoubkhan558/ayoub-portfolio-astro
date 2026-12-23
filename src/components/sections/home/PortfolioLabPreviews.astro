@@ -1,0 +1,65 @@
+---
+const demos = Object.entries(
+  import.meta.glob<string>("../../portfolio-lab/*.astro", { eager: true, import: "title" }),
+)
+  .map(([path, title]) => ({
+    title,
+    href: `/portfolio-lab/${path.split("/").at(-1)!.replace(/\.astro$/, "")}/`,
+  }))
+  .sort((a, b) => a.href.localeCompare(b.href));
+---
+
+{demos.length > 0 && (
+  <section id="portfolio-lab-previews" aria-labelledby="portfolio-lab-heading">
+    <h2 id="portfolio-lab-heading">Portfolio lab previews</h2>
+    <div class="preview-grid">
+      {demos.map(({ title, href }) => (
+        <article class="preview">
+          <div class="preview-heading">
+            <h3>{title}</h3>
+            <a href={href} aria-label={`Open ${title} on its own page`}>Open demo</a>
+          </div>
+          <iframe src={href} title={`${title} interactive preview`} loading="lazy"></iframe>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  section {
+    width: min(100% - 2rem, 75rem);
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    scroll-margin-top: 6rem;
+  }
+
+  h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .preview-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .preview {
+    min-width: 0;
+  }
+
+  .preview-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin-bottom: .5rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: clamp(28rem, 70svh, 44rem);
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: .75rem;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+export const title = "A scroll-driven story";
+import portfolio from '../../data/portfolio.json';
+const stations = [
+ ['Intro','Muhammad Ayoub · Bricks Builder, WordPress, Next.js and SEO.',''],
+ ['Skills','WordPress, PHP, WooCommerce, React, JavaScript, TypeScript, CSS and technical SEO.',''],
+ ['Projects','Explore Brickify, Clampy, PinAuto and client work.','/projects/'],
+ ['Timeline','[PLACEHOLDER] Add dated milestones.',''],
+ ['Contact','Based in Faisalabad, Pakistan.','mailto:'+portfolio.profile.email],
+];
+---
+<section data-story>
+<h1>A scroll-driven story</h1>
+<nav aria-label="Story stations">{stations.map(([title],i)=><a href={`#station-${i}`}>{title}</a>)}</nav>
+<div class="scenery" aria-hidden="true"><div class="shape"></div></div>
+{stations.map(([title,copy,href],i)=><article id={`station-${i}`}><h2>{title}</h2><p>{copy}</p>{href && <a href={href}>{i===4?'Email Ayoub':'View projects'}</a>}{i===4 && <a href="#station-0">Replay</a>}</article>)}
+</section>
+<style>
+
+section {position:relative;isolation:isolate;}
+nav {position:sticky;top:0;z-index:2;background:var(--surface);display:flex;flex-wrap:wrap;gap:1rem;padding:.75rem;}
+article {min-height:110svh;display:grid;align-content:center;justify-items:start;scroll-margin-top:5rem;}
+article p {max-width:35ch;}
+.scenery {position:sticky;top:48vh;height:0;z-index:-1;perspective:700px;}
+.shape {margin-left:auto;width:min(40vw,20rem);aspect-ratio:1;background:linear-gradient(135deg,#9adcc2,#337a9e);opacity:.55;border-radius:28%;transform:rotateX(var(--rotation,30deg)) rotateY(var(--rotation,30deg)) translateZ(var(--depth,0px));}
+@media(prefers-reduced-motion:reduce){article{min-height:15rem;}.shape{transform:none;}}
+
+</style>
+<script>
+
+const story = document.querySelector<HTMLElement>('[data-story]');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function paint() {
+  if (!story || motion.matches) return;
+  const progress = Math.max(0, Math.min(1,-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight)));
+  story.style.setProperty('--rotation', (30+progress*420)+'deg');
+  story.style.setProperty('--depth', (Math.sin(progress*Math.PI*5)*100)+'px');
+}
+window.addEventListener('scroll',paint,{passive:true});
+paint();
+
+</script>

@@ -1,0 +1,42 @@
+---
+export const title = "The Workspace";
+import portfolio from '../../data/portfolio.json';
+const items = [
+  ['projects','Projects','Brickify, Clampy, PinAuto, Pagano Law, Weinberger Aesthetics, Kings RE and Alkira.','/projects/'],
+  ['about','About','Muhammad Ayoub is a developer and SEO specialist based in Faisalabad, Pakistan.','/about/'],
+  ['skills','Skills','Bricks Builder, WordPress, React, Next.js and technical SEO.','/portfolio-lab/05-constellation/'],
+  ['notes','Notes','[PLACEHOLDER] Add development notes here.',''],
+  ['contact','Contact','Get in touch by email.','mailto:'+portfolio.profile.email],
+  ['resume','Résumé','Developer profile and experience.','/cv-resume-ayoub-web-dev-seo.pdf'],
+];
+---
+<section class="room">
+<h1>The Workspace</h1>
+<div class="desk" aria-label="Desk navigation">
+{items.map(([id,label]) => <a class={id} href={'#'+id}>{label}</a>)}
+</div>
+<div class="panels">
+{items.map(([id,label,copy,href]) => <article id={id}><h2>{label}</h2><p>{copy}</p>{href && <a href={href}>Open {label}</a>} <a href="#home">Back to desk</a></article>)}
+</div>
+</section>
+<style>
+
+.room { perspective: 1000px; }
+.desk { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; padding:clamp(.65rem,4vw,3rem); background:#294756; border-bottom:1rem solid #172d39; border-radius:1rem; transform:rotateX(12deg) rotateY(-7deg); }
+.desk a { display:grid; place-content:center; min-height:7rem; text-align:center; background:#e8f1e9; color:#183045; text-decoration:none; border-radius:.5rem; box-shadow:0 .65rem #87a5a4; transition:transform .2s; }
+.desk a:is(:hover,:focus-visible) {transform:translateY(-.5rem);}
+.panels article { display:none; padding:1rem 0; }
+.panels article:target {display:block;}
+@media(prefers-reduced-motion:reduce){.desk{transform:none;}}
+
+</style>
+<script>
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.querySelector('.panels article:target')) {
+    location.hash = 'home';
+    document.querySelector<HTMLAnchorElement>('.desk a')?.focus();
+  }
+});
+
+</script>

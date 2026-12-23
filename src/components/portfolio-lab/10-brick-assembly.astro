@@ -1,0 +1,69 @@
+---
+export const title = 'Brick assembly';
+const bricks=[['Section','#90d7c4'],['Container','#93c0ed'],['Heading','#f3d888'],['Button','#eaa796'],['Block','#a8dbe8'],['Text','#b8d4a0'],['Footer','#c2b4e4']];
+const html='<h2>Selected work</h2>\n<p>WordPress and React projects.</p>\n<button>View work</button>';
+---
+<section data-assembly>
+<h1>Brick assembly</h1>
+<button data-build>Build</button> <button data-reset>Reset</button>
+<div class="board" aria-label="Website layout">{bricks.map(([name,color],i)=><button data-brick={i} data-cell={i} style={`--color:${color};--delay:${i*115}ms`}>{name}</button>)}</div>
+<p aria-live="polite" data-status>Select two bricks to swap their positions.</p>
+<div class="code">
+<div><h2>HTML</h2><pre>{html}</pre></div>
+<div><h2>Example JSON</h2><pre><code>{bricks.map(([name],i)=><span data-line={i}>{JSON.stringify({element:name.toLowerCase()})}{'\n'}</span>)}</code></pre></div>
+</div>
+<p>The real converter is <a href="https://brickify.netlify.app">Brickify</a>.</p>
+</section>
+<style>
+.board {display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;padding:2rem 1rem;perspective:900px;background:#16344a;border-radius:1rem;margin:1rem 0;}
+.board button {position:relative;min-height:3rem;background:var(--color);color:#132a40;box-shadow:0 .4rem #203b52,0 .6rem #0004;transform:translateY(-.6rem) rotateX(18deg);border-radius:.5rem;}
+.board button::before {content:'';position:absolute;top:.2rem;left:12%;width:70%;height:.35rem;background:#fff6;border-radius:50%;}
+.board button[data-cell="0"] {grid-column:1/-1;grid-row:1;}
+.board button[data-cell="1"] {grid-column:1/-1;grid-row:2;}
+.board button[data-cell="2"] {grid-column:1;grid-row:3;}
+.board button[data-cell="3"] {grid-column:2;grid-row:3;}
+.board button[data-cell="4"] {grid-column:3;grid-row:3;}
+.board button[data-cell="5"] {grid-column:1/-1;grid-row:4;}
+.board button[data-cell="6"] {grid-column:1/-1;grid-row:5;}
+[data-built] .board button {animation:land .5s var(--delay) both;}
+[data-selected] {outline:3px solid #fff;}
+[data-lit] {background:#2b6551;color:white;}
+.code {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;}
+pre {overflow:auto;border:1px solid #8aa5a7;padding:1rem;border-radius:.5rem;}
+@keyframes land {0% {transform:translateY(-3rem);opacity:0;} 75% {transform:translateY(.2rem);} 100% {transform:translateY(0);}}
+</style>
+<script>
+const assembly=document.querySelector<HTMLElement>('[data-assembly]');
+if(assembly){
+  const bricks=[...assembly.querySelectorAll<HTMLButtonElement>('[data-brick]')];
+  const lines=[...assembly.querySelectorAll('[data-line]')];
+  const status=assembly.querySelector('[data-status]')!;
+  let pending:number[]=[];
+  let selected:HTMLButtonElement|undefined;
+  function reset(){
+    pending.forEach(clearTimeout);pending=[];
+    assembly!.removeAttribute('data-built');
+    lines.forEach(line=>line.removeAttribute('data-lit'));
+  }
+  assembly.querySelector<HTMLButtonElement>('[data-build]')!.onclick=()=>{
+    reset();
+    requestAnimationFrame(()=>{
+      assembly.setAttribute('data-built','');
+      lines.forEach((line,i)=>{
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches) line.setAttribute('data-lit','');
+        else pending.push(window.setTimeout(()=>line.setAttribute('data-lit',''),i*115+380));
+      });
+    });
+  };
+  assembly.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{
+    reset();selected=undefined;
+    bricks.forEach((brick,i)=>{brick.dataset.cell=String(i);brick.removeAttribute('data-selected');});
+    status.textContent='Select two bricks to swap their positions.';
+  };
+  bricks.forEach(brick=>brick.onclick=()=>{
+    if(!selected){selected=brick;brick.setAttribute('data-selected','');status.textContent='Choose where to move '+brick.textContent+'.';return;}
+    [selected.dataset.cell,brick.dataset.cell]=[brick.dataset.cell,selected.dataset.cell];
+    selected.removeAttribute('data-selected');selected=undefined;status.textContent='Brick positions updated.';
+  });
+}
+</script>

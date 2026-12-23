@@ -136,3 +136,85 @@ html {
   // BORDERS
   --border-hr: oklch(100% 0 0/.1);
 }
+html.glass {
+  --background: #e9eef3;
+  --foreground: #10223b;
+  --muted-foreground: #253548;
+  --card: rgb(244 252 255 / 62%);
+  --muted: rgb(216 237 251 / 64%);
+  --border: rgb(255 255 255 / 72%);
+  --brand-warm: #bddfff;
+  --link-accent: #00356b;
+  --section-tint-color: rgb(209 237 253 / 36%);
+  --error-msg-clr: #741d19;
+  --glass-wallpaper-scrim: rgb(245 249 253 / 68%);
+  --glass-wallpaper: url("/wallpapers/alpine-0.webp");
+  --glass-blur: blur(9px) saturate(145%);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 -1px 0 rgb(68 94 120 / 13%);
+  --glass-elevation: 0 2px 4px rgb(32 51 72 / 7%),
+    0 8px 20px rgb(32 51 72 / 10%);
+  --glass-sheen: linear-gradient(155deg, rgb(255 255 255 / 48%), transparent 68%);
+}
+
+.glass {
+  background-image: linear-gradient(var(--glass-wallpaper-scrim), var(--glass-wallpaper-scrim)), var(--glass-wallpaper);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.glass .portfolio__body {
+  background-color: transparent;
+}
+
+.glass :is(.portfolio__input, .portfolio__textarea)::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.glass .portfolio-background {
+  background: transparent;
+}
+.glass :is(.site-header, .site-header__mobile-navigation, .ui-card, .case-card, .linked-card, .plain-card, .project-card, .selected-card, .service-card, .testimonial-card, .home-about__float, .contact-form, .project-drawer, .icon-button, .portfolio__input, .portfolio__textarea, .portfolio__select) {
+  background: var(--glass-sheen), var(--card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-elevation);
+}
+
+.glass :is(.icon-button, .portfolio__input, .portfolio__textarea, .portfolio__select) {
+  --glass-elevation: 0 1px 3px rgb(32 51 72 / 9%);
+}
+
+.glass .site-header__mobile-navigation {
+  --card: rgb(240 250 255 / 90%);
+}
+
+.glass .project-drawer {
+  --card: rgb(236 248 255 / 88%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass [data-spotlight-card]:hover {
+    background-image: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), #ffffffa8, transparent), var(--glass-sheen);
+  }
+}
+.theme-glass { display: none; }
+.dark .theme-glass { display: block; }
+html.dark .theme-sun { display: none; }
+.glass .theme-moon { display: none; }
+.glass .theme-sun { display: block; }
+
+.glass .home-about__float {
+  color: var(--foreground);
+  --card: rgb(244 252 255 / 90%);
+}
+
+html.glass :is(.button,.flood-fill-button,.ui-button) {
+  border-radius:999px; color:var(--foreground); border:1px solid var(--border);
+  background:var(--glass-sheen),rgb(245 250 255 / 40%);
+  backdrop-filter:blur(9px) saturate(150%); box-shadow:var(--glass-edge),var(--glass-elevation);
+}
+html.glass :is(.ui-card,.case-card,.project-card,.selected-card,.service-card,.testimonial-card,.linked-card,.plain-card,.resource-sheet) { backdrop-filter:blur(22px) saturate(145%); }

@@ -1,0 +1,78 @@
+---
+export const title = "Selected work";
+const projects = [
+['Brickify','https://brickify.netlify.app','HTML, CSS and JS to Bricks Builder JSON','#91d8ba'],
+['Clampy','https://clampy.netlify.app/','CSS clamp() generator','#c1daed'],
+['PinAuto','https://pin-auto.com','Pinterest automation','#edcaa9'],
+['Pagano Law','https://paganolaw.net/','Legal website','#afc8dd'],
+['Weinberger Aesthetics','https://weinberger-aesthetics.de/','Clinic website','#ebbdc9'],
+['Kings RE','https://www.kingsre.ae/','Real estate website','#e4dcaa'],
+['Alkira','https://www.alkira.com/','Custom enterprise WordPress site','#a9d6ed'],
+];
+---
+<section data-ring>
+<h1>Selected work</h1>
+<div class="viewport" tabindex="0" aria-label="Project carousel">
+{projects.map(([name,site,type,color],index) => <button class="screen" style={`--accent:${color}`} data-index={index}><small>{site}</small><strong>{name}</strong><span>{type}</span></button>)}
+</div>
+<div class="controls"><button data-step="-1">Previous</button><button data-step="1">Next</button></div>
+{projects.map(([name,site,type]) => <dialog><h2>{name}</h2><p>{type}</p><a href={site}>Visit site</a><form method="dialog"><button>Close</button></form></dialog>)}
+</section>
+<style>
+
+.viewport {height:22rem; perspective:1600px; position:relative; touch-action:pan-y;}
+.screen {position:absolute; inset:50% auto auto 50%; width:min(68vw,340px); height:232px; display:grid; text-align:left; padding:1.4rem; overflow-wrap:anywhere; background:var(--accent); color:#10242c; transform:translate(-50%,-50%) translateX(var(--x,0px)) translateZ(var(--z,0px)) rotateY(var(--angle,0deg)); transition:transform .45s,opacity .45s; box-shadow:0 1rem 2rem #0004;}
+.screen strong {font-size:clamp(1.4rem,5vw,2.4rem);}
+.screen small {background:#fff8;padding:.4rem;border-radius:.4rem;}
+.controls {display:flex;justify-content:center;gap:1rem;}
+dialog {margin:auto 0 auto auto; max-width:min(100%,28rem);min-height:35vh;}
+dialog::backdrop {background:#122637a0;}
+@media(max-width:600px){dialog {margin:auto auto 0;width:100%;}}
+
+</style>
+<script>
+
+for (const ring of document.querySelectorAll<HTMLElement>('[data-ring]')) {
+  const viewport = ring.querySelector<HTMLElement>('.viewport')!;
+  const cards = [...ring.querySelectorAll<HTMLButtonElement>('.screen')];
+  const drawers = [...ring.querySelectorAll('dialog')];
+  let current = 0;
+  let start = 0;
+  let lastWheel = 0;
+  function show(index: number, focus = false) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card,i) => {
+      const offset = (i-current+10)%7-3;
+      card.hidden = Math.abs(offset)>1;
+      card.style.display = card.hidden ? 'none' : 'grid';
+      card.style.setProperty('--x', (offset * viewport.clientWidth * .20)+'px');
+      card.style.setProperty('--z', (Math.abs(offset)*-180)+'px');
+      card.style.setProperty('--angle', (offset*-36)+'deg');
+      card.style.opacity = offset ? '.65' : '1';
+      card.style.zIndex = offset ? '0' : '1';
+    });
+    if (focus) cards[current].focus();
+  }
+  cards.forEach((card,i) => card.onclick = () => i===current ? drawers[i].showModal() : show(i,true));
+  ring.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => button.onclick = () => show(current+Number(button.dataset.step)));
+  viewport.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(current+(event.key==='ArrowLeft'?-1:1),true);
+  };
+  viewport.onpointerdown = event => { start = event.clientX; };
+  viewport.onpointerup = event => {
+    if(Math.abs(event.clientX-start)>45) show(current+Math.sign(start-event.clientX));
+  };
+  viewport.addEventListener('wheel',event => {
+    if (!event.shiftKey && Math.abs(event.deltaX)<Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    if(performance.now()-lastWheel<400) return;
+    lastWheel=performance.now();
+    show(current+Math.sign(event.deltaX||event.deltaY));
+  },{passive:false});
+  new ResizeObserver(() => show(current)).observe(viewport);
+  show(0);
+}
+
+</script>

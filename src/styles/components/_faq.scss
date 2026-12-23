@@ -37,3 +37,9 @@
   font-size: var(--body-font-size);
   line-height: 1.7;
 }
+
+@media (prefers-reduced-motion:no-preference) {
+ .faq-list__item { interpolate-size:allow-keywords; }
+ .faq-list__item::details-content { height:0; overflow:clip; opacity:0; transition:height .28s ease,opacity .22s ease,content-visibility .28s allow-discrete; }
+ .faq-list__item[open]::details-content { height:auto; opacity:1; }
+}

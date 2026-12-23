@@ -1,0 +1,70 @@
+---
+export const title = 'Results skyline';
+const rows=Array.from({length:24},(_,i)=>({
+name:'Sample page '+(i+1),
+rank:1+(i*7)%34,
+values:Array.from({length:12},(_,month)=>24+i*7+month*(9+i%5)+((i+month*3)%13)*4),
+}));
+---
+<section data-skyline>
+<h1>Results skyline</h1>
+<p>[PLACEHOLDER] Sample data. Each building represents one page or keyword.</p>
+<label>Month <input type="range" min="1" max="12" value="1" /></label>
+<button data-play>Play</button>
+<button data-case>Show sample case 2</button>
+<label>Height <select><option value="clicks">Organic clicks</option><option value="ranking">Ranking position</option></select></label>
+<p aria-live="polite" data-totals></p>
+<div class="city">{rows.map((row,i)=><button data-building={i} aria-label={row.name} style={`--band:${row.rank<=3?'#68d9bb':row.rank<=10?'#81b7e7':row.rank<=20?'#f4c676':'#d78da5'}`}></button>)}</div>
+<p data-building-info aria-live="polite">Select a building for details.</p>
+<p>Colors indicate ranking bands from top 3 (green) through top 10 (blue), top 20 (gold) and beyond (pink).</p>
+<details><summary>View sample data table</summary><table><thead><tr><th scope="col">Page</th><th scope="col">Clicks</th><th scope="col">Position</th></tr></thead><tbody>
+{rows.map(row=><tr data-values={row.values.join(',')} data-rank={row.rank}><th scope="row">{row.name}</th><td>{row.values[0]}</td><td>{row.rank}</td></tr>)}
+</tbody></table></details>
+</section>
+<style>
+.city {display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;max-width:38rem;margin:2rem auto;padding:2rem 1.1rem;background:#243b51;border-radius:1rem;perspective:600px;}
+.city button {align-self:end;height:var(--height,2rem);width:85%;padding:0;background:var(--band);border:0;border-radius:.2rem;box-shadow:.45rem .25rem color-mix(in srgb,var(--band),#0b1b30 52%);transform:skewY(-9deg);transition:height .25s;}
+.city button:is(:hover,:focus-visible) {translate:0 -4px;}
+table {width:100%;text-align:left;}
+</style>
+<script>
+const skyline=document.querySelector('[data-skyline]');
+if(skyline){
+  const range=skyline.querySelector('input')!;
+  const metric=skyline.querySelector('select')!;
+  const play=skyline.querySelector<HTMLButtonElement>('[data-play]')!;
+  const toggle=skyline.querySelector<HTMLButtonElement>('[data-case]')!;
+  const rows=[...skyline.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+  const buildings=[...skyline.querySelectorAll<HTMLButtonElement>('[data-building]')];
+  let timer=0,selected=-1,caseIndex=0;
+  function update(){
+    const month=Number(range.value);
+    let total=0,baseline=0;
+    rows.forEach((row,i)=>{
+      const values=row.dataset.values!.split(',').map(Number);
+      const rank=Number(row.dataset.rank);
+      const clicks=Math.round(values[month-1]*(caseIndex?1.35:1));
+      total+=clicks;baseline+=Math.round(values[0]*(caseIndex?1.35:1));
+      row.cells[1].textContent=String(clicks);
+      const label=row.cells[0].textContent+': '+clicks+' clicks, position '+rank;
+      buildings[i].title=label;
+      buildings[i].setAttribute('aria-label',label);
+      buildings[i].style.setProperty('--height',(1+Math.min(5,(metric.value==='clicks'?clicks/120:rank/7)))+'rem');
+    });
+    skyline!.querySelector('[data-totals]')!.textContent='Month '+month+' · '+total.toLocaleString()+' clicks · '+(total-baseline).toLocaleString()+' more than month 1';
+    if(selected>=0) skyline!.querySelector('[data-building-info]')!.textContent=buildings[selected].title;
+  }
+  range.oninput=update;metric.onchange=update;
+  toggle.onclick=()=>{caseIndex=1-caseIndex;toggle.textContent='Show sample case '+(caseIndex?1:2);update();};
+  buildings.forEach((button,i)=>button.onclick=()=>{selected=i;update();});
+  function pause(){clearInterval(timer);timer=0;play.textContent='Play';}
+  play.onclick=()=>{
+    if(timer){pause();return;}
+    if(range.value==='12'){range.value='1';update();}
+    play.textContent='Pause';
+    timer=window.setInterval(()=>{range.stepUp();update();if(range.value==='12')pause();},650);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  update();
+}
+</script>

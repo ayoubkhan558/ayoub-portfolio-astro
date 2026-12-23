@@ -1,4 +1,5 @@
 ---
+import MiniAyoub from "../components/sections/home/MiniAyoub.astro";
 import "../styles/global.scss";
 import "../styles/portfolio.scss";
 import TextHighlighter from "../components/effects/TextHighlighter.astro";
@@ -79,7 +80,20 @@ const schema = {
       (() => {
         const systemTheme = matchMedia("(prefers-color-scheme: dark)");
         // Apply the system theme before paint and follow changes while open.
-        const sync = () => document.documentElement.classList.toggle("dark", systemTheme.matches);
+        let saved;
+        try { saved = localStorage.getItem("portfolio-theme"); } catch {}
+        const sync = () => {
+          const mode = ["light", "dark", "glass"].includes(saved) ? saved : systemTheme.matches ? "dark" : "light";
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.classList.toggle("dark", mode === "dark");
+          document.documentElement.classList.toggle("glass", mode === "glass");
+          window.dispatchEvent(new Event("theme-updated"));
+        };
+        window.addEventListener("select-theme", (event) => {
+          saved = event.detail;
+          try { localStorage.setItem("portfolio-theme", saved); } catch {}
+          sync();
+        });
         sync();
         systemTheme.addEventListener("change", sync);
       })();
@@ -114,6 +128,31 @@ const schema = {
     </main>
     {!notFound && <><Footer meteors={!hasFooterCta} /><PointerFeedback /></>}
     <BackToTop downTarget={pathname === "/" ? "#trust" : undefined} />
+    <MiniAyoub />
     <TextHighlighter />
+    <script>
+      const wallpaperCount = 4;
+      const root = document.documentElement;
+      let index = 0;
+      let timer = 0;
+      let generation = 0;
+      function syncWallpaper() {
+        window.clearInterval(timer);
+        const active = ++generation;
+        if (root.dataset.theme !== "glass" || document.hidden) return;
+        timer = window.setInterval(() => {
+          index = (index + 1) % wallpaperCount;
+          const photo = new Image();
+          photo.onload = () => {
+            if (active === generation) root.style.setProperty("--glass-wallpaper", 'url("' + photo.src + '")');
+          };
+          photo.src = "/wallpapers/alpine-" + index + ".webp";
+        }, 45000);
+      }
+      window.addEventListener("theme-updated", syncWallpaper);
+      document.addEventListener("visibilitychange", syncWallpaper);
+      syncWallpaper();
+    </script>
   </body>
 </html>
+

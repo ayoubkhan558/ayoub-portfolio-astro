@@ -12,6 +12,7 @@ export function startGravityLogos(stage: HTMLElement) {
     height: piece.offsetHeight,
   }));
   const engine = Engine.create({ enableSleeping: true });
+  engine.gravity.y = 1.65;
   let frame = 0;
   let previous = 0;
   let width = 0;
@@ -32,10 +33,9 @@ export function startGravityLogos(stage: HTMLElement) {
   }
 
   function tick(now: number) {
-    const delta = previous
-      ? Math.max(1, Math.min(1000 / 60, now - previous))
-      : 1000 / 60;
-    Engine.update(engine, delta);
+    const elapsed = previous ? Math.min(50, now - previous) : 1000 / 60;
+    const steps = Math.max(1, Math.ceil(elapsed / (1000 / 60)));
+    for (let step = 0; step < steps; step++) Engine.update(engine, elapsed / steps);
     previous = now;
     render();
     frame =
@@ -171,7 +171,7 @@ export function startGravityLogos(stage: HTMLElement) {
         sleepThreshold: 50,
       });
       Body.setAngle(body, (Math.random() - 0.5) * 1.8);
-      Body.setVelocity(body, { x: (Math.random() - 0.5) * 1.2, y: 0 });
+      Body.setVelocity(body, { x: (Math.random() - 0.5) * 1.2, y: 8 });
       Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.13);
       return body;
     });

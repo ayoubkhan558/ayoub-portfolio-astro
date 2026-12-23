@@ -1,0 +1,367 @@
+---
+import questions from "../../../data/assistant-questions.json";
+import { Volume2, ArrowUp, X, Maximize2, Minimize2 } from "lucide-react";
+
+const introduction = "Hi, I'm Ayoub, a web developer and SEO specialist in Faisalabad, Pakistan. I build WordPress and React sites, and help businesses improve their search visibility.";
+---
+
+<details id="mini-ayoub" data-mini-ayoub>
+  <summary aria-label="Meet Mini Ayoub" title="Meet Mini Ayoub">
+    <img src="/mini-ayoub.webp" alt="" width="78" height="78" />
+  </summary>
+  <div class="mini-ayoub__panel">
+    <header class="chat-head">
+      <img src="/mini-ayoub.webp" width="44" height="44" alt="" />
+      <div><strong>Mini Ayoub</strong><small>Portfolio assistant</small></div>
+      <button class="chat-size" type="button" data-chat-size aria-label="Expand chat" aria-pressed="false" title="Expand chat"><Maximize2 size={18} className="expand-icon" aria-hidden="true" /><Minimize2 size={18} className="restore-icon" aria-hidden="true" /></button>
+      <button type="button" data-close aria-label="Close chat"><X size={18}/></button>
+    </header>
+    <div class="chat-scroll">
+      <div class="chat-thread" data-answer role="log" aria-label="Conversation">
+        <p>Hi, I'm Mini Ayoub. What would you like to know about my work?</p>
+      </div>
+      <div class="suggestions">{questions.map(q=><button type="button" data-question={q.question}>{q.question}</button>)}</div>
+      <p class="mini-ayoub__status" role="status"></p>
+    </div>
+    <footer class="chat-footer">
+      <div class="mini-ayoub__controls" hidden>
+        <button type="button" data-introduce><Volume2 size={14}/> <span>Hear my introduction</span></button>
+        <button type="button" aria-pressed="false" data-voice>Read sections</button>
+      </div>
+      <form data-chat>
+        <input id="mini-question" aria-label="Your question" placeholder="Ask about Ayoub…" maxlength="500" required autocomplete="off" />
+        <button aria-label="Send question"><ArrowUp size={18}/></button>
+      </form>
+    </footer>
+    <span hidden data-intro>{introduction}</span>
+  </div></details>
+
+<style>
+  details { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: 1rem; z-index: 49; }
+  @media (min-width: 920px) and (hover: hover) and (pointer: fine) {
+    :global(body:has(.pointer-feedback__toggle:not([hidden]))) details {
+      bottom: calc(max(18px, env(safe-area-inset-bottom)) + 54px);
+    }
+  }
+  :global(body:has(.glass-dock:not([hidden]))) details { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  summary { cursor: pointer; list-style: none; width: fit-content; border-radius: 50%; }
+  summary::-webkit-details-marker { display: none; }
+  [hidden] { display: none !important; }
+  summary img { display:block; width:78px; height:78px; filter:drop-shadow(0 5px 4px #19223444); }
+  .chat-head .chat-size { margin-left:auto; }
+   .chat-size :global(.restore-icon), details[data-expanded] .chat-size :global(.expand-icon) { display:none; }
+  details[data-expanded] .chat-size :global(.restore-icon) { display:block; }
+  details[data-expanded] .mini-ayoub__panel {
+    width:min(39rem, calc(100vw - 2rem));
+    height:min(40rem, calc(100dvh - 11rem - env(safe-area-inset-bottom)));
+    max-height:none;
+  }
+  .chat-head, .chat-footer { flex-shrink:0; }
+  .chat-scroll { flex:1; min-height:0; }
+  .chat-head [data-close] { margin-left:0; }  .mini-ayoub__panel { position:absolute; bottom:calc(100% + .45rem); width:min(24rem,calc(100vw - 2rem)); max-height:calc(100dvh - 13rem - env(safe-area-inset-bottom)); display:flex; flex-direction:column; overflow:hidden; background:var(--background); color:var(--foreground); border:1px solid var(--border); border-radius:1.35rem; box-shadow:0 14px 48px #17253535; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .chat-head { display:flex; align-items:center; gap:.65rem; padding:.8rem 1rem; background:var(--muted); border-bottom:1px solid var(--border); }
+  .chat-head img { border-radius:50%; background:var(--brand-warm); }
+  .chat-head strong,.chat-head small { display:block; line-height:1.35; }
+  .chat-head small { color:var(--muted-foreground); }
+  .chat-head button { margin-left:auto; background:transparent; border:0; padding:.5rem; }
+  .chat-scroll { overflow:auto; padding:1rem; overscroll-behavior:contain; }
+  .chat-thread { display:grid; gap:.6rem; }
+  .chat-thread :global(p) { margin:0; justify-self:start; max-width:90%; border-radius:1rem 1rem 1rem .25rem; padding:.65rem .85rem; background:var(--muted); font-size:.94rem; overflow-wrap:anywhere; }
+  .chat-thread :global(.user-message) { justify-self:end; background:var(--foreground); color:var(--background); border-radius:1rem 1rem .25rem 1rem; }
+  .suggestions { display:grid; justify-items:start; gap:.4rem; margin-top:.85rem; }
+  .suggestions :global(button) { background:transparent; color:var(--link-accent); border:1px solid currentColor; border-radius:1rem; padding:.25rem .7rem; font-size:.83rem; }
+  .chat-footer { padding:.6rem .85rem .85rem; border-top:1px solid var(--border); }
+  .mini-ayoub__controls { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:.5rem; }
+  .mini-ayoub__controls button { display:inline-flex; align-items:center; gap:.25rem; background:transparent; border:0; color:var(--muted-foreground); font-size:.78rem; }
+  button[aria-pressed=true] { text-decoration:underline; }
+  form { display:flex; align-items:center; background:var(--muted); padding:.35rem; border-radius:1.5rem; }
+  input { flex:1; min-width:0; padding:.45rem .65rem; border:0; background:transparent; font:inherit; color:inherit; }
+  form button { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; border:0; background:var(--foreground); color:var(--background); }
+  .mini-ayoub__status:empty { display:none; }  .chat-thread :global(.assistant-reply) { display:grid; gap:.45rem; min-width:0; }
+  .chat-thread :global(.chat-gallery) { display:grid; gap:.4rem; }
+  .chat-thread :global(.chat-result) { display:grid; align-content:center; gap:.18rem .65rem; min-width:0; padding:.55rem; border:1px solid var(--border); border-radius:.75rem; background:var(--background); color:var(--foreground); box-shadow:0 2px 6px var(--shadow-subtle-color); text-decoration:none; }
+  .chat-thread :global(.chat-result:has(img)) { grid-template-columns:4.4rem minmax(0,1fr); }
+  .chat-thread :global(.chat-result img) { grid-row:1 / span 2; width:4.4rem; height:3.45rem; align-self:center; object-fit:cover; object-position:top; border-radius:.45rem; }
+  .chat-thread :global(.chat-result strong) { color:var(--link-accent); font-size:.92rem; }
+  .chat-thread :global(.chat-result small) { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .chat-thread :global(p) { font-size:.845rem; line-height:1.5; }
+  .mini-ayoub__panel { font-size:.875rem; }
+  @media(prefers-reduced-motion:no-preference) {
+    details::details-content { transition:content-visibility .2s allow-discrete; }
+    .mini-ayoub__panel { opacity:0; transform:translateY(.5rem) scale(.98); transform-origin:bottom left; transition:opacity .2s,transform .2s; }
+    details[open] .mini-ayoub__panel { opacity:1; transform:none; }
+    @starting-style { details[open] .mini-ayoub__panel { opacity:0; transform:translateY(.5rem) scale(.98); } }
+  }
+</style>
+
+<script>
+  const history: {role: string, content: string}[] = [];
+  const form = document.querySelector<HTMLFormElement>("[data-chat]")!;
+  const field = form.querySelector("input")!;
+  const answer = document.querySelector<HTMLElement>("[data-answer]")!;
+  const guide = document.querySelector<HTMLDetailsElement>("#mini-ayoub")!;
+  const sizeToggle = guide.querySelector<HTMLButtonElement>("[data-chat-size]")!;
+  sizeToggle.addEventListener("click", () => {
+    const expanded = guide.toggleAttribute("data-expanded");
+    const label = expanded ? "Restore compact chat" : "Expand chat";
+    sizeToggle.setAttribute("aria-pressed", String(expanded));
+    sizeToggle.setAttribute("aria-label", label);
+    sizeToggle.title = label;
+  });
+  function closeChat() {
+    guide.open = false;
+    guide.querySelector("summary")?.focus();
+  }
+  guide.querySelector("[data-close]")?.addEventListener("click", closeChat);
+  guide.addEventListener("keydown", e => { if (e.key === "Escape") closeChat(); });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const question = field.value.trim();
+    if (!question || form.dataset.busy) return;
+    form.dataset.busy = "true";
+    const message = document.createElement("p");
+    message.className = "user-message";
+    message.textContent = question;
+    const responseBubble = document.createElement("div");
+    responseBubble.className = "assistant-reply";
+    responseBubble.textContent = "Looking through the portfolio…";
+    answer.append(message, responseBubble);
+    field.value = "";
+    guide.querySelector<HTMLElement>(".suggestions")!.hidden = true;
+    const transcript = answer.parentElement!;
+    transcript.scrollTop = transcript.scrollHeight;
+    let reply;
+    let cards: {id:string, title:string, description?:string, image?:string, href:string}[] = [];
+    try {
+      const response = await fetch("/api/mini-ayoub", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({question, history:history.slice(-8)}), signal:AbortSignal.timeout(35000)
+      });
+      const data = await response.json();
+      if (response.ok && typeof data.answer === "string") {
+        reply = data.answer;
+        cards = data.cards ?? [];
+        const archiveResponse = await fetch("/chat-projects.json").catch(()=>null);
+        if (archiveResponse?.ok) {
+          const archive = await archiveResponse.json() as typeof cards;
+          const context = (question+" "+reply).toLowerCase();
+          const mentions = archive.filter(card=>{
+            if (!card.id.startsWith("project-")) return false;
+            const domain = card.href.startsWith("http") ? new URL(card.href).hostname.replace(/^www\./,"") : "";
+            return (domain && context.includes(domain)) || (card.title.length > 2 && context.includes(card.title.toLowerCase()));
+          });
+          const services = /\bservices?\b/i.test(question);
+          const studies = /case stud(y|ies)/i.test(question);
+          const contact = /contact|reach you|get in touch/i.test(question);
+          const category = archive.filter(card=> services && card.id.startsWith("service-") ||
+            studies && card.id.startsWith("study-") || contact && ["email","phone","linkedin"].includes(card.id));
+          const combined = [...cards, ...mentions, ...category.filter(c=>!c.id.startsWith("study-")), ...category.filter(c=>c.id.startsWith("study-")).slice(0,3)];
+          if (!combined.some(card => card.id.startsWith("project-")) &&
+              /\b(projects?|examples?|portfolio|websites?)\b/i.test(question) && !studies)
+            combined.push(...archive.filter(card=>card.id.startsWith("project-") && card.image).slice(0,4));
+          cards = [...new Map(combined.map(card=>[card.id,card])).values()];
+        }
+        if (/\b(projects?|portfolio|websites?|examples?|case stud(?:y|ies))\b/i.test(question)) {
+          const cardPrefix = /\bcase stud(?:y|ies)\b/i.test(question) ? "study-" : "project-";
+          const projectCards = cards.filter(card => card.id.startsWith(cardPrefix));
+          if (projectCards.length) {
+            cards = projectCards;
+            reply = "";
+          }
+        }
+        reply = reply.replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g,"$1").replace(/\*\*/g,"");
+        history.push(
+          { role: "user", content: question },
+          { role: "assistant", content: reply || cards.map(card => card.title).join("\n") },
+        );
+      } else {
+        reply = data.error || "The AI assistant is unavailable.";
+      }
+    } catch {
+      reply = "The AI assistant is unavailable. Please try again later.";
+    } finally {
+      delete form.dataset.busy;
+    }
+    responseBubble.replaceChildren();
+    for (const text of String(reply).split(/\n\s*\n/).filter(Boolean)) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      responseBubble.append(paragraph);
+    }
+    const gallery = document.createElement("div");
+    gallery.className = "chat-gallery";
+    for (const card of cards) {
+      const link = document.createElement("a");
+      link.className = "chat-result";
+      link.href = card.href;
+      if (card.image) {
+        const image = document.createElement("img");
+        image.src = card.image;
+        image.alt = card.title;
+        image.loading = "lazy";
+        link.append(image);
+      }
+      const title = document.createElement("strong");
+      title.textContent = card.title;
+      link.append(title);
+      if (card.description) {
+        const detail = document.createElement("small");
+        detail.textContent = card.description;
+        link.append(detail);
+      }
+      gallery.append(link);
+    }
+    if (cards.length) responseBubble.prepend(gallery);
+    const suggestions = guide.querySelector<HTMLElement>(".suggestions")!;
+    const next = [
+      cards.find(card=>card.id.startsWith("project-"))?.title,
+    ][0];
+    const prompts = [next ? "What technologies did you use for " + next + "?" : "Which React projects have you built?", "Tell me about a recent case study.", "How can we work together?", "What does a website redesign include?", "How did you get started?"];
+    const asked = new Set(history.filter(m=>m.role==="user").map(m=>m.content));
+    suggestions.replaceChildren();
+    const candidates = prompts.filter(prompt=>prompt!==question && !asked.has(prompt));
+    const start = Math.floor(history.length/2) % Math.max(1,candidates.length);
+    for (const prompt of [...candidates.slice(start),...candidates.slice(0,start)].slice(0,2)) {
+      const button = document.createElement("button");
+      button.type="button"; button.dataset.question=prompt; button.textContent=prompt;
+      suggestions.append(button);
+    }
+    suggestions.hidden=false;
+    bindQuestions();
+    if (responseBubble === answer.lastElementChild) {
+      transcript.scrollTop += responseBubble.getBoundingClientRect().top - transcript.getBoundingClientRect().top - 12;
+    }
+  });
+  function bindQuestions() { document.querySelectorAll<HTMLButtonElement>("[data-question]").forEach(button=>{
+    button.onclick = () => {
+      field.value = button.dataset.question!;
+      form.requestSubmit();
+    };
+  });
+  }
+  bindQuestions();
+  const mini = document.querySelector<HTMLElement>("[data-mini-ayoub]");
+
+  if (mini) {
+    const observer = new IntersectionObserver(([entry]) => {
+      mini.toggleAttribute("data-visible", entry.isIntersecting);
+    });
+    observer.observe(mini);
+  }
+
+  if (mini && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+    const voice = window.speechSynthesis;
+    const toggle = mini.querySelector<HTMLButtonElement>("[data-voice]")!;
+    const intro = mini.querySelector<HTMLButtonElement>("[data-introduce]")!;
+    const introLabel = intro.querySelector("span")!;
+    const status = mini.querySelector<HTMLElement>("[role=status]")!;
+    const introduction = mini.querySelector("[data-intro]")!.textContent!.trim();
+    let enabled = false;
+    let introducing = false;
+    let current: SpeechSynthesisUtterance | undefined;
+    let pending = 0;
+    let hovered: Element | null = null;
+
+    mini.querySelector<HTMLElement>(".mini-ayoub__controls")!.hidden = false;
+
+    function stop() {
+      window.clearTimeout(pending);
+      current = undefined;
+      introducing = false;
+      voice.cancel();
+      mini!.removeAttribute("data-speaking");
+      introLabel.textContent = "Hear my introduction";
+    }
+
+    function speak(text: string, isIntroduction = false) {
+      stop();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en";
+      utterance.rate = 0.94;
+      introducing = isIntroduction;
+      current = utterance;
+      if (introducing) introLabel.textContent = "Stop introduction";
+      utterance.onstart = () => {
+        if (current === utterance) mini!.setAttribute("data-speaking", "");
+      };
+      function finish() {
+        if (current !== utterance) return;
+        current = undefined;
+        introducing = false;
+        introLabel.textContent = "Hear my introduction";
+        mini!.removeAttribute("data-speaking");
+      }
+      utterance.onend = finish;
+      utterance.onerror = () => {
+        if (current !== utterance) return;
+        finish();
+        status.textContent = "A speech voice isn’t available in this browser right now.";
+      };
+      voice.speak(utterance);
+    }
+
+    toggle.onclick = () => {
+      enabled = !enabled;
+      hovered = null;
+      toggle.setAttribute("aria-pressed", String(enabled));
+      status.textContent = enabled ? "Scroll to hear each section name." : "Section names are muted.";
+      if (enabled) announceCurrent();
+      else stop();
+    };
+
+    intro.onclick = () => {
+      status.textContent = "";
+      if (introducing) stop();
+      else speak(introduction, true);
+    };
+
+    function labelFor(element: Element) {
+      const menuLink = element.closest(".site-header nav a");
+      if (menuLink) return { target: menuLink, label: menuLink.getAttribute("aria-label") || menuLink.textContent };
+      const section = element.closest("main section");
+      if (!section || section === mini) return null;
+      return { target: section, label: section.getAttribute("aria-label") || section.querySelector("h1, h2")?.textContent };
+    }
+
+    function announce(element: Element | null, delay: number) {
+      if (!enabled || introducing) return;
+      const item = element && labelFor(element);
+      if ((item?.target ?? null) === hovered) return;
+      hovered = item?.target ?? null;
+      window.clearTimeout(pending);
+      const label = item?.label?.replace(/\s+/g, " ").trim();
+      if (label) pending = window.setTimeout(() => speak(label), delay);
+    }
+
+    const announceCurrent = () => announce(document.elementFromPoint(innerWidth / 2, innerHeight * .4), 350);
+    window.addEventListener("scroll", announceCurrent, { passive: true });
+
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType !== "touch") announce(event.target instanceof Element ? event.target : null, 420);
+    }, { passive: true });
+    document.addEventListener("focusin", (event) => {
+      announce(event.target instanceof Element ? event.target : null, 200);
+    });
+    document.documentElement.addEventListener("pointerleave", () => announce(null, 0));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        hovered = null;
+        stop();
+      }
+    });
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -54,15 +54,16 @@ import ExternalArrow from "../components/portfolio/ExternalArrow.astro";
               Upwork profile <ExternalArrow />
             </a>
           </div>
-          <div class="education-note">
-            <span class="eyebrow">Education</span>
-            <p class="education-note__description portfolio__paragraph">
-              {p.about.education}
-            </p>
-          </div>
-          <p class="small-note portfolio__paragraph">
-            Currently building: {p.profile.currentlyBuilding}
-          </p>
+          <dl class="about-hero__details">
+            <div>
+              <dt>Education</dt>
+              <dd>{p.about.education}</dd>
+            </div>
+            <div>
+              <dt>Currently building</dt>
+              <dd>{p.profile.currentlyBuilding}</dd>
+            </div>
+          </dl>
         </div>
       </div>
       <div class="stats-row container">

@@ -1,0 +1,91 @@
+---
+export const title = 'Client globe';
+const clients=[
+['Weinberger Aesthetics','Germany','51','10','https://weinberger-aesthetics.de/','Clinic site built with Bricks Builder'],
+['Kings RE','UAE','24','54','https://www.kingsre.ae/','Real estate website'],
+['Carptrac','Fiji','-18','178','https://www.carptrac.com.fj/','WooCommerce website'],
+['Pagano Law','[PLACEHOLDER] Confirm location','','','https://paganolaw.net/','Legal website'],
+];
+---
+<section data-globe>
+<h1>Client globe</h1>
+<div class="globe"><canvas width="640" height="640" aria-label="Globe showing project locations" role="img"></canvas></div>
+<div class="clients">{clients.map(([name,place,lat,lon,href,copy],i)=><button data-lat={lat} data-lon={lon} data-client={i}>{name} · {place}</button>)}</div>
+{clients.map(([name,place,,,href,copy],i)=><article data-card={i} hidden={i!==0}><h2>{name}</h2><p>{place} · {copy}</p><a href={href}>Visit site</a></article>)}
+</section>
+<style>
+.globe {width:min(100%,32rem);margin:auto;}
+canvas {display:block;width:100%;touch-action:pan-y;}
+.clients {display:flex;gap:.5rem;flex-wrap:wrap;}
+</style>
+<script>
+const root=document.querySelector('[data-globe]');
+if(root){
+  const canvas=root.querySelector('canvas')!;
+  const ctx=canvas.getContext('2d');
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-client]')];
+  const cards=[...root.querySelectorAll<HTMLElement>('[data-card]')];
+  const radians=Math.PI/180;
+  let lon=73*radians,lat=31*radians,zoom=260,last=0;
+  const locations=[[31.42,73.08],...buttons.filter(button=>button.dataset.lat).map(button=>[Number(button.dataset.lat),Number(button.dataset.lon)])];
+  const pins=locations.map(([a,b])=>[a*radians,b*radians]);
+  const sphere=Array.from({length:1400},(_,i)=>[Math.asin(1-2*(i+.5)/1400),i*2.399963]);
+  function project(a:number,b:number){
+    const depth=Math.sin(a)*Math.sin(lat)+Math.cos(a)*Math.cos(b-lon)*Math.cos(lat);
+    const x=320+zoom*Math.cos(a)*Math.sin(b-lon);
+    const y=320-zoom*(Math.sin(a)*Math.cos(lat)-Math.cos(a)*Math.cos(b-lon)*Math.sin(lat));
+    return {x,y,depth};
+  }
+  function draw(){
+    if(!ctx) return;
+    ctx.clearRect(0,0,640,640);
+    const gradient=ctx.createRadialGradient(245,190,20,320,320,zoom);
+    gradient.addColorStop(0,'#287f8c');gradient.addColorStop(1,'#102739');
+    ctx.fillStyle=gradient;
+    ctx.beginPath();ctx.arc(320,320,zoom,0,2*Math.PI);ctx.fill();
+    for(const [a,b] of sphere){
+      const {x,y,depth}=project(a,b);
+      if(depth<=0) continue;
+      ctx.fillStyle='rgba(156,227,209,'+(.1+depth*.46)+')';
+      ctx.fillRect(x,y,2,2);
+    }
+    const vector=(a:number,b:number)=>[Math.cos(a)*Math.cos(b),Math.cos(a)*Math.sin(b),Math.sin(a)];
+    const start=vector(...pins[0] as [number,number]);
+    ctx.strokeStyle='#ffcf80';
+    ctx.lineWidth=2;
+    for(const [a,b] of pins.slice(1)){
+      const end=vector(a,b);
+      const angle=Math.acos(Math.max(-1,Math.min(1,start.reduce((sum,v,i)=>sum+v*end[i],0))));
+      let previousVisible=false;
+      ctx.beginPath();
+      for(let step=0;step<=48;step++){
+        const t=step/48;
+        const [x,y,z]=start.map((v,i)=>(v*Math.sin((1-t)*angle)+end[i]*Math.sin(t*angle))/Math.sin(angle));
+        const point=project(Math.asin(Math.max(-1,Math.min(1,z))),Math.atan2(y,x));
+        if(point.depth>0){
+          if(previousVisible) ctx.lineTo(point.x,point.y);
+          else ctx.moveTo(point.x,point.y);
+        }
+        previousVisible=point.depth>0;
+      }
+      ctx.stroke();
+    }
+    for(const [a,b] of pins){
+      const {x,y,depth}=project(a,b);
+      if(depth<=0) continue;
+      ctx.fillStyle='#ffcf80';ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill();
+    }
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    cards.forEach((card,j)=>card.hidden=i!==j);
+    if(button.dataset.lat){lat=Number(button.dataset.lat)*radians;lon=Number(button.dataset.lon)*radians;draw();}
+  });
+  canvas.onpointerdown=event=>{last=event.clientX;canvas.setPointerCapture(event.pointerId);};
+  canvas.onpointermove=event=>{
+    if(!canvas.hasPointerCapture(event.pointerId)) return;
+    lon-=(event.clientX-last)*.009;last=event.clientX;draw();
+  };
+  canvas.addEventListener('wheel',event=>{if(!event.shiftKey)return;event.preventDefault();zoom=Math.min(310,Math.max(155,zoom-Math.sign(event.deltaY)*12));draw();},{passive:false});
+  draw();
+}
+</script>

@@ -1,0 +1,52 @@
+---
+export const title = 'Website anatomy';
+const cases=['Pagano Law','Weinberger Aesthetics','Rejuvenated Knives'];
+const layers=[
+['Brand','Set the visual direction with typography, color and imagery.'],
+['Layout','Map the responsive layout and grid before building.'],
+['Content','Structure page headings and copy around the visitor’s task.'],
+['Components','Turn repeated layouts into reusable Bricks Builder components.'],
+['Interactions','Add focus, hover and motion states with CSS and JavaScript.'],
+['SEO and performance','Check metadata, structured data and Core Web Vitals.'],
+];
+---
+<section data-anatomy>
+<h1>Website anatomy</h1>
+<label>Case study <select>{cases.map(name=><option>{name}</option>)}</select></label>
+<label>Explode layers <input type="range" min="0" max="100" value="70" /></label>
+<button data-reset>Reset</button>
+<div class="stack">{layers.map(([label],i)=><button style={`--layer:${i};--tint:${i*22+155}`} data-layer={i}>{label}</button>)}</div>
+<h2>{cases[0]}</h2>
+<p aria-live="polite">{layers[0][1]}</p>
+{layers.map(([label,copy],i)=><button data-layer={i} data-copy={copy}>{label}</button>)}
+</section>
+<style>
+.stack {--gap:42px;position:relative;height:23rem;perspective:950px;isolation:isolate;}
+.stack button {position:absolute;inset:50% auto auto 50%;width:min(65vw,24rem);height:10rem;background:hsl(var(--tint) 50% 74% / .84);color:#12263b;transform:translate(-50%,-50%) rotateX(47deg) rotateZ(-12deg) translateZ(calc((var(--layer) - 2.5)*var(--gap)));transition:transform .35s;border:2px solid #315664;text-align:right;}
+.stack button[aria-pressed=true] {outline:3px solid #e39536;z-index:1;}
+</style>
+<script>
+const anatomy=document.querySelector('[data-anatomy]');
+if(anatomy){
+  const range=anatomy.querySelector('input')!;
+  const stack=anatomy.querySelector<HTMLElement>('.stack')!;
+  const cases=anatomy.querySelector('select')!;
+  const buttons=[...anatomy.querySelectorAll<HTMLButtonElement>('[data-layer]')];
+  function update(){stack.style.setProperty('--gap',Number(range.value)*.60+'px');}
+  function select(index:string){
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.layer===index)));
+    anatomy!.querySelector('p')!.textContent=buttons.find(button=>button.dataset.layer===index && button.dataset.copy)?.dataset.copy??'';
+  }
+  range.oninput=update;
+  stack.addEventListener('wheel',event=>{
+    if(!event.shiftKey) return;
+    event.preventDefault();
+    range.value=String(Number(range.value)+Math.sign(event.deltaY)*8);
+    update();
+  },{passive:false});
+  cases.onchange=()=>{anatomy.querySelector('h2')!.textContent=cases.value;stack.style.filter='hue-rotate('+cases.selectedIndex*38+'deg)';};
+  anatomy.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{range.value='0';update();select('0');};
+  buttons.forEach(button=>{button.onclick=()=>select(button.dataset.layer!);button.onfocus=button.onclick;});
+  update();
+}
+</script>
