@@ -18,8 +18,9 @@
   flex-direction: column;
   align-items: flex-start;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--card);
+  box-shadow: var(--card-elevation);
   transition:
     border-color 0.2s,
     background 0.2s;

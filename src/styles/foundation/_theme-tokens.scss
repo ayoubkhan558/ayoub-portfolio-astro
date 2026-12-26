@@ -72,7 +72,7 @@ html {
   --primary-foreground: oklch(0.31 0.02 86.64);
   --background: #fff;
   --border: color-mix(in oklch, var(--foreground) 9%, var(--background));
-  --border-hr: oklch(100% 0 0/.1);
+  --border-hr: color-mix(in oklch, var(--foreground) 12%, transparent);
   --card: var(--background);
   --destructive: oklch(0.577 0.245 27.325);
   --foreground: oklch(0.145 0 0);
@@ -107,6 +107,11 @@ html {
 
   // Shadows and corners. Shadow colors for raised elements and the shared corner radius.
   --radius: 8px;
+  --radius-media: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --card-elevation: 0 2px 6px var(--shadow-subtle-color);
+  --card-elevation-hover: 0 10px 30px var(--shadow-subtle-color);
   --shadow-overlay-color: rgb(0 0 0 / 25%);
   --shadow-subtle-color: rgb(0 0 0 / 8%);
 }
@@ -122,7 +127,7 @@ html {
   --foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.76 0 0);
-  --primary: oklch(0.922 0 0);
+  --primary: var(--brand-warm);
   --primary-foreground: oklch(0.205 0 0);
   --section-tint-color: color-mix(in oklch, var(--brand-warm) 18%, var(--background));
 
@@ -177,7 +182,7 @@ html.glass {
 .glass .portfolio-background {
   background: transparent;
 }
-.glass :is(.site-header, .site-header__mobile-navigation, .ui-card, .case-card, .linked-card, .plain-card, .project-card, .selected-card, .service-card, .testimonial-card, .home-about__float, .contact-form, .project-drawer, .icon-button, .portfolio__input, .portfolio__textarea, .portfolio__select) {
+.glass :is(.site-header, .site-header__mobile-navigation, .ui-card, .case-card, .linked-card, .plain-card, .project-card, .selected-card, .service-card, .testimonial-card, .review-journal__entry, .compact-solution, .case-detail__fact, .case-detail__visual, .home-about__float, .contact-form, .project-drawer, .icon-button, .portfolio__input, .portfolio__textarea, .portfolio__select) {
   background: var(--glass-sheen), var(--card);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);

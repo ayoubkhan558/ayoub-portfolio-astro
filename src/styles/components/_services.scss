@@ -18,7 +18,7 @@
 
 .service-card {
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   padding: var(--space-7);
   background: var(--card);
   display: flex;

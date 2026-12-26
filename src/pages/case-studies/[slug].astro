@@ -2,12 +2,11 @@
 import {
   Building2,
   CalendarDays,
-  Code2,
+  CheckCircle2,
   Layers3,
   Route,
   Target,
 } from "lucide-react";
-import { toolCatalog } from "../../data/toolCatalog";
 import CTA from "../../components/portfolio/CTA.astro";
 import Intro from "../../components/portfolio/Intro.astro";
 import OverviewSection from "../../components/sections/case-study/OverviewSection.astro";
@@ -38,12 +37,6 @@ const factIcons = {
   Objective: Target,
   "Project type": Layers3,
 };
-const stackLogos: Record<string, string | null> = {
-  Bricks: toolCatalog["bricks-builder"].logo,
-  WordPress: toolCatalog.wordpress.logo,
-  ACF: "/tools/acf.svg",
-  "Shopify Admin": toolCatalog.shopify?.logo ?? null,
-};
 ---
 
 <Layout
@@ -54,21 +47,7 @@ const stackLogos: Record<string, string | null> = {
 >
   <div class="case-detail">
     <div class="portfolio-background">
-      <Intro label={s.eyebrow} title={s.headline} description={s.tagline}>
-        <dl class="case-detail__facts">
-          {s.facts.map(({ label, value }) => {
-            const Icon = factIcons[label as keyof typeof factIcons] ?? Layers3;
-            return (
-              <div class="case-detail__fact">
-                <dt class="case-detail__term">
-                  <Icon size={17} aria-hidden="true" />
-                  {label}
-                </dt>
-                <dd class="case-detail__value">{value}</dd>
-              </div>
-            );
-          })}
-        </dl>
+      <Intro label={s.eyebrow} title={seo?.h1 || s.headline} description={s.tagline}>
         <div class="case-detail__actions">
           <a
             class="button portfolio__link"
@@ -78,13 +57,13 @@ const stackLogos: Record<string, string | null> = {
           >
             Visit {s.urlLabel} <ExternalArrow />
           </a>
-          <a href="/case-studies" class="text-link portfolio__link">
-            All case studies →
+          <a href="/case-studies/" class="button button--outline portfolio__link">
+            All case studies
           </a>
         </div>
         <ul
           class="case-detail__tags"
-          aria-label="Timeline, project type, and technology"
+          aria-label="Timeline and project type"
         >
           {s.timeline && <li class="case-detail__tag">
             <CalendarDays size={16} aria-hidden="true" />
@@ -94,39 +73,43 @@ const stackLogos: Record<string, string | null> = {
             <Layers3 size={16} aria-hidden="true" />
             {s.caseType}
           </li>
-          <!-- {s.listing.stack.map((tool) => {
-            const logo =
-              stackLogos[tool] ?? toolCatalog[tool.toLowerCase()]?.logo;
-            return (
-              <li class="case-detail__tag">
-                {logo ? (
-                  <img
-                    class="case-detail__tag-icon"
-                    src={logo}
-                    alt=""
-                    width="16"
-                    height="16"
-                  />
-                ) : (
-                  <Code2 size={16} aria-hidden="true" />
-                )}
-                {tool}
-              </li>
-            );
-          })} -->
         </ul>
-        <p class="case-detail__result portfolio__paragraph">
-          <strong>Result:</strong>{" "}
-          <span data-highlight>{s.listing.result}</span>
-        </p>
       </Intro>
       <div class="container">
-        <Asset
-          src={s.heroMockup}
-          alt={`${s.client} website mockup`}
-          class="case-hero"
-          eager
-        />
+        <figure class="case-detail__visual">
+          <Asset
+            src={s.heroMockup || s.listing.image}
+            alt={`${s.client} website mockup`}
+            class="case-hero"
+            eager
+          />
+          <figcaption class="case-detail__visual-caption">
+            <span>{s.client}</span>
+            <a class="text-link portfolio__link" href={s.liveUrl} target="_blank" rel="noopener noreferrer">
+              View live website <ExternalArrow />
+            </a>
+          </figcaption>
+        </figure>
+        <div class="case-detail__summary">
+          <div class="case-detail__result">
+            <span class="case-detail__result-label"><CheckCircle2 size={20} aria-hidden="true" /> Result</span>
+            <p class="case-detail__result-text portfolio__paragraph">{s.listing.result}</p>
+          </div>
+          <dl class="case-detail__facts">
+            {s.facts.map(({ label, value }) => {
+              const Icon = factIcons[label as keyof typeof factIcons] ?? Layers3;
+              return (
+                <div class="case-detail__fact">
+                  <dt class="case-detail__term">
+                    <Icon size={17} aria-hidden="true" />
+                    {label}
+                  </dt>
+                  <dd class="case-detail__value">{value}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
       </div>
       <OverviewSection study={s} />
     </div>

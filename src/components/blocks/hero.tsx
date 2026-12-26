@@ -13,6 +13,9 @@ export function Hero({
   data: typeof portfolio;
   portrait?: ReactNode;
 }) {
+  const headline = `${data.hero.headlineLineOne} ${data.hero.headlineLineTwo}`.trim();
+  const accent = "that work.";
+  const accentHeadline = headline.endsWith(accent);
   return (
     <section
       className="section-spacing section-spacing--hero"
@@ -28,7 +31,9 @@ export function Hero({
             className="hero__title portfolio__heading portfolio__heading--page"
             id="hero-heading"
           >
-            {data.hero.headlineLineOne} {data.hero.headlineLineTwo}
+            {accentHeadline ? (
+              <>{headline.slice(0, -accent.length).trimEnd()} <span className="hero__title-accent">{accent}</span></>
+            ) : headline}
           </h1>
           <p className="portfolio__paragraph portfolio__paragraph--lead hero__description">
             {data.hero.subheadline}

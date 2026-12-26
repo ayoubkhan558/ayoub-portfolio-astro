@@ -19,7 +19,7 @@
 .case-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .case-image {
-  aspect-ratio: 1.35;
+  aspect-ratio: 16 / 10;
   width: 100%;
   object-fit: cover;
   object-position: top;
@@ -74,8 +74,13 @@
 }
 
 .case-result {
-  border-top: 1px dashed var(--border-hr);
-  padding-top: var(--space-4);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--link-accent);
+  border-radius: var(--radius);
+  width: 100%;
+  line-height: 1.5;
+  padding: var(--space-4);
+  background: var(--link-accent-tint);
   margin: 18px 0;
   font-size: var(--small-font-size);
   font-weight: 500;
@@ -119,12 +124,12 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.35;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
 .case-image {
-  aspect-ratio: 1.35;
+  aspect-ratio: 16 / 10;
 }
 
 .case-image-link {
@@ -145,7 +150,7 @@
 
 .case-card:hover {
   border-color: var(--panel-hover-border);
-  box-shadow: 0 8px 32px var(--shadow-subtle-color);
+  box-shadow: var(--card-elevation-hover);
 }
 
 .case-card-shell {

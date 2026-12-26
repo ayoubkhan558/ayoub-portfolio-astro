@@ -43,6 +43,7 @@
   margin: 0;
   font-size: var(--font-size-46);
   line-height: 1.12;
+  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -51,6 +52,7 @@
   margin: var(--space-4) 0 0;
   font-size: var(--font-size-18);
   line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .section-heading--center .section-heading__description {

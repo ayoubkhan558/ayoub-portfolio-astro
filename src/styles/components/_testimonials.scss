@@ -26,8 +26,9 @@
   scroll-snap-align: start;
   padding: 0;
   gap: 0;
-  background: var(--muted);
-  box-shadow: none;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-elevation);
   min-width: 0;
 }
 
@@ -57,7 +58,7 @@
 }
 
 .review-quote-icon {
-  color: var(--muted-foreground);
+  color: var(--link-accent);
   margin-bottom: var(--space-3);
   flex-shrink: 0;
 }

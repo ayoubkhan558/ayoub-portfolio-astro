@@ -32,6 +32,9 @@
   margin-top: var(--space-6);
   font-size: var(--font-size-40);
   line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 
   @include breakpoints.mq(sm) {
     font-size: var(--font-size-46);
@@ -39,8 +42,12 @@
   }
 
   @include breakpoints.mq(lg) {
-    font-size: var(--font-size-52);
+    font-size: breakpoints.clamp-val(48px, 64px, 920px, 1440px);
   }
+}
+
+.hero__title-accent {
+  color: var(--link-accent);
 }
 
 .hero .hero__description {
@@ -177,7 +184,7 @@
 
 .hero .hero__title {
   @include breakpoints.mq(xl) {
-    font-size: var(--font-size-52);
+    font-size: breakpoints.clamp-val(54px, 64px, 1120px, 1440px);
   }
 }
 
@@ -257,7 +264,7 @@
   display: block;
   border: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
   background: color-mix(in oklch, var(--background) 82%, transparent);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   min-width: 0;
   box-shadow: 0 12px 40px var(--shadow-subtle-color);
   max-width: 580px;
@@ -323,7 +330,7 @@
   aspect-ratio: 4/5;
   object-fit: cover;
   object-position: center;
-  border-radius: 12px;
+  border-radius: var(--radius-media);
   width: 80px;
   height: 100px;
 
@@ -398,7 +405,7 @@
 }
 
 .hero-profile-metrics .hero-profile-metrics__value {
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.05em;
   display: block;
   line-height: 1.1;

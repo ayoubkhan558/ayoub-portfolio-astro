@@ -20,8 +20,9 @@
 .page-intro__title {
   max-width: 960px;
   font-size: var(--font-size-52);
+  font-weight: 600;
 
-  margin: 0 auto 26px;
+  margin: 0 auto var(--space-5);
 }
 
 .page-intro__description {

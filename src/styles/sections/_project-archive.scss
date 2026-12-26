@@ -132,7 +132,7 @@
 
 .project-card {
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--card);
   content-visibility: auto;
@@ -316,7 +316,7 @@
 
 .project-card:hover {
   border-color: var(--panel-hover-border);
-  box-shadow: 0 8px 32px var(--shadow-subtle-color);
+  box-shadow: var(--card-elevation-hover);
 }
 
 .project-card {

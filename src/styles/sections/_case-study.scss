@@ -3,10 +3,108 @@
 @use "../foundation/breakpoints";
 
 .case-detail__result {
-  max-width: 52ch;
-  margin-block: var(--space-5);
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--link-accent);
+  border-radius: var(--radius-card);
+  background: var(--link-accent-tint);
+}
+
+.case-detail__result-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--link-accent);
+  font-family: var(--font-mono);
+  font-size: var(--caption-font-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.case-detail__result-text {
+  margin: 0;
   color: var(--foreground);
-  font-size: var(--font-size-28);
+  font-size: var(--font-size-23);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.case-detail__summary {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-8) 0;
+
+  @include breakpoints.mq(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}
+
+.case-detail .page-intro {
+  padding-block-end: var(--space-8);
+}
+
+.case-detail .page-intro__description {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+@media (max-width: 600px) {
+  .case-detail .page-intro {
+    padding-block-end: var(--space-6);
+  }
+
+  .case-detail .page-intro__title {
+    font-size: clamp(30px, 8.5vw, 40px);
+    margin-bottom: var(--space-4);
+  }
+
+  .case-detail .page-intro__description {
+    font-size: clamp(16px, 4.5vw, 18px);
+    line-height: 1.55;
+  }
+
+  .case-detail .case-detail__actions {
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .case-detail .case-detail__tags {
+    margin-top: var(--space-4);
+  }
+}
+
+.case-detail__visual {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+  background: color-mix(in oklch, var(--card) 78%, var(--muted));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--card-elevation);
+
+  @include breakpoints.mq(md) {
+    padding: var(--space-6);
+  }
+}
+
+.case-detail__visual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-inline: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--small-font-size);
+}
+
+.case-detail__visual-caption .text-link {
+  color: var(--link-accent);
 }
 
 :where(.large-quote__quote) {
@@ -43,16 +141,17 @@
 }
 
 .case-hero {
-  border-radius: 22px;
+  display: block;
+  border-radius: var(--radius-media);
   width: 100%;
+  height: auto;
   max-height: 700px;
   object-fit: contain;
-  // background: var(--muted);
 }
 
 .result-highlight {
   line-height: 1.5;
-  border-left: 2px solid var(--section-tint-color);
+  border-inline-start: 3px solid var(--link-accent);
   margin-top: 35px;
   background: var(--muted);
   border-radius: 0 12px 12px 0;
@@ -247,9 +346,9 @@
 // At-a-glance project facts and technology tags in the case-study intro.
 .case-detail__facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: var(--space-3);
-  margin: var(--space-6) 0 0;
+  margin: 0;
   text-align: left;
 }
 
@@ -257,7 +356,7 @@
   padding: var(--space-4) var(--space-5);
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-media);
 }
 
 .case-detail__term {
@@ -360,7 +459,7 @@
   .case-study-overview-section,
   .case-study-quote-section,
   .case-study-showcase-section) {
-  margin-block: 64px;
+  margin-block: var(--space-6);
 }
 
 .case-detail .case-detail__column:first-child {
