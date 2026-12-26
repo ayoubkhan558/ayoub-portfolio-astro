@@ -1,2 +1,82 @@
-// Styles for the not-found route.
-@use "layout/page-intro";
+.recovery-page {
+  padding-block: var(--page-header-top-padding) var(--section-spacing);
+}
+
+.recovery-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+
+.recovery-page__copy {
+  max-width: 600px;
+}
+.recovery-page__copy h1 {
+  margin-block: var(--space-5);
+}
+.recovery-page__actions,
+.recovery-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+.recovery-page__links {
+  gap: var(--space-6);
+}
+.recovery-art {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(145deg, var(--card), var(--section-tint-color));
+  color: var(--foreground);
+  perspective: 800px;
+  overflow: hidden;
+}
+.recovery-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.recovery-art__motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 160ms ease-out;
+}
+.recovery-art__search {
+  animation: recovery-float 4s ease-in-out infinite;
+}
+.recovery-art__spark {
+  animation: recovery-pulse 4s ease-in-out infinite;
+}
+@keyframes recovery-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes recovery-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 760px) {
+  .recovery-page__grid {
+    grid-template-columns: 1fr;
+  }
+  .recovery-art {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recovery-art__motion,
+  .recovery-art__search,
+  .recovery-art__spark {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

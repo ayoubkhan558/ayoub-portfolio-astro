@@ -15,7 +15,7 @@ import ChallengesSection from "../../components/sections/case-study/ChallengesSe
 import BrandingSection from "../../components/sections/case-study/BrandingSection.astro";
 import ShowcaseSection from "../../components/sections/case-study/ShowcaseSection.astro";
 import QuoteSection from "../../components/sections/case-study/QuoteSection.astro";
-import data from "../../data/caseStudyDetails.json";
+import { caseStudyDetails as data } from "../../data/caseStudyDetails";
 import { caseStudySeo } from "../../data/caseStudySeo";
 import Asset from "../../components/portfolio/Asset.astro";
 import Layout from "../../layouts/PortfolioLayout.astro";
@@ -86,10 +86,10 @@ const stackLogos: Record<string, string | null> = {
           class="case-detail__tags"
           aria-label="Timeline, project type, and technology"
         >
-          <li class="case-detail__tag">
+          {s.timeline && <li class="case-detail__tag">
             <CalendarDays size={16} aria-hidden="true" />
             {s.timeline}
-          </li>
+          </li>}
           <li class="case-detail__tag">
             <Layers3 size={16} aria-hidden="true" />
             {s.caseType}

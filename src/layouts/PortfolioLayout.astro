@@ -8,10 +8,11 @@ import Header from "../components/portfolio/Header.astro";
 import p from "../data/portfolio.json";
 import PointerFeedback from "../components/effects/PointerFeedback.astro";
 import BackToTop from "../components/portfolio/BackToTop.astro";
+import { siteSettings } from "../config/siteSettings";
 const {
   title = p.profile.role,
   description = p.profile.summary,
-  image = "/social/ayoub-portfolio-thumbnail.jpg",
+  image = "/social/ayoub-web-developer-share.jpg",
   recovery = false,
   hasFooterCta = false,
 } = Astro.props;
@@ -23,7 +24,10 @@ const canonicalPath =
     : pathname.replace(/\/?$/, "/");
 const canonical = new URL(canonicalPath, Astro.site);
 const notFound =
-  recovery || pathname === "/404" || pathname === "/404/" || pathname === "/404.html";
+  recovery ||
+  pathname === "/404" ||
+  pathname === "/404/" ||
+  pathname === "/404.html";
 const ogType = /^\/case-studies\/[^/]+\/?$/.test(pathname)
   ? "article"
   : "website";
@@ -81,9 +85,15 @@ const schema = {
         const systemTheme = matchMedia("(prefers-color-scheme: dark)");
         // Apply the system theme before paint and follow changes while open.
         let saved;
-        try { saved = localStorage.getItem("portfolio-theme"); } catch {}
+        try {
+          saved = localStorage.getItem("portfolio-theme");
+        } catch {}
         const sync = () => {
-          const mode = ["light", "dark", "glass"].includes(saved) ? saved : systemTheme.matches ? "dark" : "light";
+          const mode = ["light", "dark", "glass"].includes(saved)
+            ? saved
+            : systemTheme.matches
+              ? "dark"
+              : "light";
           document.documentElement.dataset.theme = mode;
           document.documentElement.classList.toggle("dark", mode === "dark");
           document.documentElement.classList.toggle("glass", mode === "glass");
@@ -91,7 +101,9 @@ const schema = {
         };
         window.addEventListener("select-theme", (event) => {
           saved = event.detail;
-          try { localStorage.setItem("portfolio-theme", saved); } catch {}
+          try {
+            localStorage.setItem("portfolio-theme", saved);
+          } catch {}
           sync();
         });
         sync();
@@ -122,13 +134,14 @@ const schema = {
     <a href="#main" class="skip-link portfolio__link">
       Skip to content
     </a>
-    {!notFound && <Header />}
+    <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {!notFound && <><Footer meteors={!hasFooterCta} /><PointerFeedback /></>}
+    <Footer meteors={!hasFooterCta} />
+    <PointerFeedback />
     <BackToTop downTarget={pathname === "/" ? "#trust" : undefined} />
-    <MiniAyoub />
+    {siteSettings.showMiniAyoub && <MiniAyoub />}
     <TextHighlighter />
     <script>
       const wallpaperCount = 4;
@@ -144,7 +157,11 @@ const schema = {
           index = (index + 1) % wallpaperCount;
           const photo = new Image();
           photo.onload = () => {
-            if (active === generation) root.style.setProperty("--glass-wallpaper", 'url("' + photo.src + '")');
+            if (active === generation)
+              root.style.setProperty(
+                "--glass-wallpaper",
+                'url("' + photo.src + '")',
+              );
           };
           photo.src = "/wallpapers/alpine-" + index + ".webp";
         }, 45000);
@@ -155,4 +172,3 @@ const schema = {
     </script>
   </body>
 </html>
-

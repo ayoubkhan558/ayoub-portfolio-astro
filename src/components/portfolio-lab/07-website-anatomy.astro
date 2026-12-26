@@ -46,7 +46,7 @@ if(anatomy){
   },{passive:false});
   cases.onchange=()=>{anatomy.querySelector('h2')!.textContent=cases.value;stack.style.filter='hue-rotate('+cases.selectedIndex*38+'deg)';};
   anatomy.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{range.value='0';update();select('0');};
-  buttons.forEach(button=>{button.onclick=()=>select(button.dataset.layer!);button.onfocus=button.onclick;});
+  buttons.forEach(button=>{button.onclick=()=>select(button.dataset.layer!);button.onfocus=()=>select(button.dataset.layer!);});
   update();
 }
 </script>

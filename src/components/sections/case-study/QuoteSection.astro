@@ -17,7 +17,7 @@ const avatar = portfolio.clients.find(
 
 <section class="case-study-quote-section section-spacing">
   <div class="container">
-    <figure class="large-quote">
+    {study.testimonial && <figure class="large-quote">
       <blockquote class="large-quote__quote">
         “{study.testimonial.quote}”
       </blockquote>
@@ -42,7 +42,7 @@ const avatar = portfolio.clients.find(
           <span class="large-quote__role">{study.testimonial.meta}</span>
         </div>
       </figcaption>
-    </figure>
+    </figure>}
     <div class="next-case">
       <span class="next-case__label">Next case study</span>
       <a class="next-case__link portfolio__link" href={next.listing.href}>

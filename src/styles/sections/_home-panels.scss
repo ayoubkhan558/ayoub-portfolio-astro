@@ -2,6 +2,61 @@
 
 @use "../foundation/breakpoints";
 
+.resource-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: breakpoints.clamp-val(32px, 80px);
+  padding: breakpoints.clamp-val(24px, 64px);
+  background: var(--section-tint-color);
+  border-radius: calc(var(--radius) * 3);
+
+  @include breakpoints.mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.resource-sheet__content {
+  min-width: 0;
+}
+
+.resource-sheet__cta {
+  max-width: 100%;
+}
+
+.resource-sheet__preview {
+  min-width: 0;
+  padding: breakpoints.clamp-val(20px, 35px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-inline-start: 5px solid var(--link-accent);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px var(--shadow-subtle-color);
+}
+
+.resource-sheet__icon {
+  color: var(--foreground);
+}
+
+.resource-sheet__list {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-sheet__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--border);
+}
+
+.resource-sheet__check {
+  flex-shrink: 0;
+  color: var(--link-accent);
+}
+
 .home-about {
   display: grid;
   align-items: center;
@@ -158,12 +213,6 @@
   flex: 0 0 auto;
 }
 
-.home-about__float-detail {
-  display: block;
-  font-size: inherit;
-  font-weight: 400;
-}
-
 .home-about__float--experience {
   --portrait-float-range: 10px;
   inset-block-start: 5%;
@@ -175,50 +224,21 @@
   }
 }
 
-.home-about__float--location {
-  --portrait-float-range: -8px;
-  inset-block-start: 5%;
-  inset-inline-end: 7%;
-  rotate: 4deg;
-
-  @container (max-width: 440px) {
-    inset-block-start: 14%;
-  }
-}
-
-.home-about__float--education {
-  --portrait-float-range: 10px;
-  inset-block-start: 59%;
-  inset-inline-start: -4px;
-  rotate: -3deg;
-
-  @include breakpoints.mq(md) {
-    inset-inline-start: -22px;
-  }
-}
-
 .home-about__float--projects {
   --portrait-float-range: -10px;
-  inset-block-start: 70%;
-  inset-inline-end: 7%;
+  inset-block-start: 66%;
+  inset-inline-end: 2%;
   rotate: 4deg;
-}
-
-.home-about__float--rating {
-  --portrait-float-range: 12px;
-  inset-block-start: 81%;
-  inset-inline-start: 8%;
-  rotate: -4deg;
 }
 
 .home-about__float--clients {
-  --portrait-float-range: -9px;
-  inset-block-end: 4%;
-  inset-inline-end: -4px;
-  rotate: 5deg;
+  --portrait-float-range: 9px;
+  inset-block-end: 7%;
+  inset-inline-start: -4px;
+  rotate: -4deg;
 
   @include breakpoints.mq(md) {
-    inset-inline-end: -16px;
+    inset-inline-start: -16px;
   }
 }
 

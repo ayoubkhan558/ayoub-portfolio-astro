@@ -93,7 +93,7 @@ const { inline = false } = Astro.props;
     });
     // Browsers require a user gesture before Web Audio can play.
     function unlock(event: Event) {
-      if (event.target instanceof Node && !control.contains(event.target)) {
+      if (event.target instanceof Node && !control?.contains(event.target)) {
         void enableSound();
       }
     }

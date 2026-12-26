@@ -44,7 +44,7 @@ const nicheBriefs: Record<string, string> = {
     "Send your current site URL, the pages that need work, and anything your team must be able to edit after launch.",
 };
 
-const searchHeadings: Record<string, { title: string; h1: string }> = {
+const searchHeadings: Partial<Record<string, { title: string; h1: string }>> = {
   "custom-web-app": { title: "Custom Website Development", h1: "Custom website development for complex workflows" },
   "website-redesign": { title: "Web Designer for Website Redesigns", h1: "Web designer for a clearer, faster redesign" },
   "e-commerce-setup": { title: "Ecommerce Website Developer", h1: "Ecommerce website developer for stores and catalogs" },
@@ -54,10 +54,9 @@ const searchHeadings: Record<string, { title: string; h1: string }> = {
 export const serviceDetails: ServiceNiche[] = [
   ...portfolio.services.map((service) => ({
     slug: service.slug,
-    title: service.name,
-    h1: service.name,
+    title: searchHeadings[service.slug]?.title ?? service.name,
+    h1: searchHeadings[service.slug]?.h1 ?? service.name,
     description: service.description,
-    ...searchHeadings[service.slug],
     label: "Service",
     price:
       service.price === "Custom quote"

@@ -1,4 +1,173 @@
 {
+  "vitomeal": {
+    "slug": "vitomeal",
+    "client": "VitoMeal",
+    "urlLabel": "vitomeal.com",
+    "liveUrl": "https://vitomeal.com/",
+    "caseType": "Shopify to WordPress migration",
+    "listing": {
+      "tag": "CASE_08",
+      "icon": "shopping-bag",
+      "title": "VitoMeal",
+      "description": "Migrated a Pakistani nutrition, wellness and skincare ecommerce store from Shopify to WordPress, rebuilding the storefront with Bricks Builder and Advanced Custom Fields (ACF).",
+      "result": "Live WordPress storefront with product collections, detailed product pages and a streamlined shopping experience.",
+      "achievement": "Shopify to WordPress migration with Bricks Builder and structured ACF content.",
+      "stack": [
+        "WordPress",
+        "Bricks Builder",
+        "ACF",
+        "Shopify Migration"
+      ],
+      "href": "/case-studies/vitomeal",
+      "liveUrl": "https://vitomeal.com/",
+      "image": "/case-study/vitomeal-thumbnail.jpg",
+      "imageAlt": "VitoMeal homepage showing the nutrition product collection and store navigation"
+    },
+    "heroMockup": "/case-study/vitomeal-mockup.png",
+    "pageShowcase": {
+      "label": "Store showcase",
+      "title": "The rebuilt ecommerce experience",
+      "text": "Screenshots from the live VitoMeal storefront show the homepage, product catalog and product detail page after the move to WordPress.",
+      "items": [
+        {
+          "label": "Homepage",
+          "image": "/case-study/vitomeal-home.jpg",
+          "caption": "Brand-led homepage with featured products, collections and shopping navigation."
+        },
+        {
+          "label": "Product catalog",
+          "image": "/case-study/vitomeal-shop.jpg",
+          "caption": "Browsable product catalog for nutrition, wellness and skincare products."
+        },
+        {
+          "label": "Product detail page",
+          "image": "/case-study/vitomeal-product.jpg",
+          "caption": "Product imagery, available options and purchase information."
+        }
+      ]
+    },
+    "eyebrow": "Case study / VitoMeal",
+    "headline": "Shopify to WordPress migration for VitoMeal",
+    "tagline": "Rebuilt the nutrition and wellness ecommerce storefront with Bricks Builder and Advanced Custom Fields, bringing the shopping experience into WordPress.",
+    "overview": "VitoMeal is a Pakistani ecommerce brand selling nutrition and wellness products, including milk-based nutrition powders, supplements and skincare products. The project involved migrating its existing Shopify store to WordPress. As the web developer, I used Bricks Builder to rebuild the storefront and Advanced Custom Fields to structure editable content. The live website presents product collections, product search, product detail pages, a shopping cart and delivery information for customers across Pakistan.",
+    "facts": [
+      {
+        "label": "Industry",
+        "value": "Nutrition, wellness & skincare ecommerce"
+      },
+      {
+        "label": "Objective",
+        "value": "Migrate the Shopify store to WordPress"
+      },
+      {
+        "label": "Project type",
+        "value": "Ecommerce migration & web development"
+      },
+      {
+        "label": "Role",
+        "value": "Web Developer"
+      }
+    ],
+    "challenges": [
+      {
+        "title": "Platform migration",
+        "text": "Move the storefront from Shopify to WordPress while preserving the brand identity and familiar product browsing experience."
+      },
+      {
+        "title": "Flexible content management",
+        "text": "Structure product-related and editorial content so the new website can be maintained through WordPress and ACF."
+      },
+      {
+        "title": "Clear shopping journeys",
+        "text": "Present several product categories, product options, shopping navigation and delivery information in a consistent storefront."
+      }
+    ],
+    "results": [
+      {
+        "title": "WordPress storefront",
+        "text": "Rebuilt the live ecommerce website using Bricks Builder, with the VitoMeal brand, featured products and shopping navigation."
+      },
+      {
+        "title": "Structured, editable content",
+        "text": "Used Advanced Custom Fields to support organized content management within the WordPress implementation."
+      },
+      {
+        "title": "Product discovery and browsing",
+        "text": "The live store includes a searchable product catalog, product detail pages, collections and cart functionality."
+      }
+    ],
+    "tools": [
+      "wordpress",
+      "bricks-builder",
+      "advanced-custom-fields",
+      "shopify"
+    ],
+    "performanceNote": "The migration focused on a maintainable WordPress implementation, consistent page layouts and accessible product information. Independent before-and-after speed or conversion measurements are not available.",
+    "branding": {
+      "title": "Preserving the VitoMeal identity.",
+      "text": "The live storefront uses the existing VitoMeal logo, teal and green brand accents, clean typography and prominent product photography across the shopping experience.",
+      "logoMark": "VitoMeal",
+      "logoImage": "/client/vitomeal-logo.png",
+      "clientImage": "/client/vitomeal-logo.png",
+      "fontName": "DM Sans",
+      "fontFamilies": [
+        "DM Sans"
+      ],
+      "fontMeta": "The live storefront uses DM Sans for clean, readable ecommerce typography.",
+      "palette": [
+        {
+          "label": "Primary teal",
+          "value": "#035257"
+        },
+        {
+          "label": "Brand green",
+          "value": "#71B81D"
+        },
+        {
+          "label": "Text",
+          "value": "#050505"
+        },
+        {
+          "label": "Light background",
+          "value": "#F3F3F3"
+        },
+        {
+          "label": "White",
+          "value": "#FFFFFF"
+        }
+      ],
+      "logoOnLight": true
+    },
+    "desktopPages": [
+      {
+        "name": "Homepage",
+        "type": "Brand and featured products"
+      },
+      {
+        "name": "Product catalog",
+        "type": "Product browsing"
+      },
+      {
+        "name": "Product details",
+        "type": "Product imagery and options"
+      },
+      {
+        "name": "Cart",
+        "type": "Shopping cart"
+      }
+    ],
+    "responsiveBenefits": [
+      "Bricks Builder storefront on WordPress.",
+      "Structured content with Advanced Custom Fields.",
+      "Product and collection browsing.",
+      "Product search and cart navigation."
+    ],
+    "cta": {
+      "heading": "Moving your Shopify store to WordPress?",
+      "text": "I build and migrate ecommerce websites using WordPress, Bricks Builder and structured content to create a maintainable storefront tailored to your brand.",
+      "buttonText": "Discuss Your Ecommerce Project"
+    }
+  },
   "rejuvenated-knives": {
     "slug": "rejuvenated-knives",
     "client": "Rejuvenated Knives",

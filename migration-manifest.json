@@ -9,15 +9,15 @@
       "file": "caseStudyDetails.json",
       "sha256": "9f827e8d2d740a7236e6757a6ee7069b534119118d6d69e4e48217f49916e6cf",
       "unchanged": false,
-      "currentSha256": "5180f955b7fd6b6100cccaf15a5716259e05cd19209511ccbfae1fef637f5a75",
-      "changeNote": "Two-space formatting only; parsed data unchanged."
+      "currentSha256": "62961c89eb63e234d52c21dcb6955ad0e9c76d377e990a92441ab74d2ecad6d2",
+      "changeNote": "Includes VitoMeal Shopify to WordPress case study and verified storefront screenshots."
     },
     {
       "file": "portfolio.json",
       "sha256": "0faf36e5384c2bd33c95dbaeca9a0b609a40fb06cf318ff86d1a575733009fdb",
       "unchanged": false,
-      "currentSha256": "21bf3ca909a105ecde9dc6ad0a88b88f6ea45a098def5b81af9634295805bb37",
-      "changeNote": "Moved section-specific content out of the portfolio JSON; SEO description and other portfolio values retained."
+      "currentSha256": "77d1f0e0ca00f26fc58c1c894cb9117def02761d9824d932020ba33a7b2eaa1d",
+      "changeNote": "Moved section-specific content out of the portfolio JSON; SEO description and other portfolio values retained. Includes subsequent committed portfolio content and catalog updates."
     },
     {
       "file": "projectLinkStatus.json",
@@ -30,15 +30,15 @@
       "file": "projectsArchive.json",
       "sha256": "0bb9d1f73c31d7190738eb0081ea4b94a8c0d4d6194fab32dcd7a0058729a54b",
       "unchanged": false,
-      "currentSha256": "0c0687b6a1bc32aea63de511b3b585f75bb0821e174d36174d6a0741ce880179",
-      "changeNote": "Added ratings to unrated projects and a verified screenshot path."
+      "currentSha256": "1a6a595d0e7568b05efc0bd47ef9869146db1d259ba29d6143d92492368ace6c",
+      "changeNote": "Added ratings to unrated projects and a verified screenshot path. Includes subsequent committed portfolio content and catalog updates."
     },
     {
       "file": "toolCatalog.json",
       "sha256": "75819a8c11d25ebc2f2e7c53d1fa91548a680232520c502d7a564dff90fad263",
       "unchanged": false,
-      "currentSha256": "9435e78205337c324d33c09e4ca68a78da6419177e503bead7c414940c6f64e5",
-      "changeNote": "Two-space formatting only; parsed data unchanged."
+      "currentSha256": "12ee0ce97b661880911e5218927e309e37b5a96c7d2a8729b12f5174b0c5f62d",
+      "changeNote": "Two-space formatting only; parsed data unchanged. Includes subsequent committed portfolio content and catalog updates."
     }
   ],
   "assets": [
@@ -1662,6 +1662,63 @@
       "unchanged": false,
       "currentSha256": "5ce985ad836d14b56316576c8baae0150bdd168bf8d01c5981cebc226020b1e1",
       "changeNote": "Added project screenshot."
+    },
+    {
+      "path": "cv-resume-ayoub-web-developer.pdf",
+      "sha256": "177d6944c3d7dca1be2e547c6978053be025611409431a271439b0b8fac1907f"
+    },
+    {
+      "path": "social/ayoub-web-developer-share.jpg",
+      "sha256": "4659f825db5c360e74795007eca1235afe403f466757a720755e3d4b00cf2e26"
+    },
+    {
+      "path": "client/vitomeal-logo.png",
+      "sha256": "3edc7a6cfc5b4d6cd304ce2eaff60298ccd154462e5c942604c5797058a2df52",
+      "unchanged": false,
+      "currentSha256": "3edc7a6cfc5b4d6cd304ce2eaff60298ccd154462e5c942604c5797058a2df52",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-home.jpg",
+      "sha256": "2aa3eb4cf1c13f6423ce398bfb0bcbe1dce195827061ef357b6b506b0c18e92a",
+      "unchanged": false,
+      "currentSha256": "2aa3eb4cf1c13f6423ce398bfb0bcbe1dce195827061ef357b6b506b0c18e92a",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-mobile.jpg",
+      "sha256": "322e201777f362581372f1ce411ad6a32f539dfe390ab860d1d3256ec92d6b9f",
+      "unchanged": false,
+      "currentSha256": "322e201777f362581372f1ce411ad6a32f539dfe390ab860d1d3256ec92d6b9f",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-mockup.png",
+      "sha256": "52a63ec09de402ebca19863f4f38f3220bff2c5f5fcb3141766555d05ed2f9fa",
+      "unchanged": false,
+      "currentSha256": "52a63ec09de402ebca19863f4f38f3220bff2c5f5fcb3141766555d05ed2f9fa",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-product.jpg",
+      "sha256": "c2f2b231f6ca7508aefb116a8b7901e4842cc1d1c010d3ce54777a4b3555f8ff",
+      "unchanged": false,
+      "currentSha256": "c2f2b231f6ca7508aefb116a8b7901e4842cc1d1c010d3ce54777a4b3555f8ff",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-shop.jpg",
+      "sha256": "d9827b3b776ae31f9056677405f91f4d9298064fb79682ec69186ed2e564c253",
+      "unchanged": false,
+      "currentSha256": "d9827b3b776ae31f9056677405f91f4d9298064fb79682ec69186ed2e564c253",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
+    },
+    {
+      "path": "case-study/vitomeal-thumbnail.jpg",
+      "sha256": "60363003104a9f53ce2d52c9fb28c75e15297187b8cc6f016168a725692c5592",
+      "unchanged": false,
+      "currentSha256": "60363003104a9f53ce2d52c9fb28c75e15297187b8cc6f016168a725692c5592",
+      "changeNote": "VitoMeal live website branding or captured storefront preview."
     }
   ],
   "project": "Muhammad Ayoub Portfolio",

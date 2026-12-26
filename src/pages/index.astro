@@ -22,7 +22,11 @@ import AboutSection from "../components/sections/home/AboutSection.astro";
 import FAQSection from "../components/sections/shared/FAQSection.astro";
 ---
 
-<Layout hasFooterCta title="Web Developer & SEO Specialist" description="Muhammad Ayoub Khan is a web developer who builds WordPress and custom sites, improves site speed, and helps businesses get found through technical SEO.">
+<Layout
+  hasFooterCta
+  title="Web Developer"
+  description="Muhammad Ayoub is a web developer building React, Next.js and WordPress websites, with practical freelance SEO experience. Currently learning backend development and AI."
+>
   <style slot="head" is:inline set:html={homeStyles}></style>
   <div class="home-page">
     <Background className="portfolio-background">
@@ -52,7 +56,9 @@ import FAQSection from "../components/sections/shared/FAQSection.astro";
         subtitle="What each client needed, what I changed, and how it turned out."
       />
       <div slot="action" class="home-case-studies-section__footer">
-        <a href="/case-studies/" class="button button--outline portfolio__link">Show all case studies →</a>
+        <a href="/case-studies/" class="button button--outline portfolio__link">
+          Show all case studies →
+        </a>
       </div>
     </CaseStudiesSection>
     <Background
@@ -62,14 +68,22 @@ import FAQSection from "../components/sections/shared/FAQSection.astro";
       <ServicesSection />
     </Background>
     <ResourceSection />
-    <TestimonialsSection id="proof" class="home-testimonials-section" title="What it’s like to work together." subtitle="Client feedback from real projects.">
+    <TestimonialsSection
+      id="proof"
+      class="home-testimonials-section"
+      title="What it’s like to work together."
+      subtitle="Client feedback from real projects."
+    >
       <Logos slot="logos" projectsOnly label="Selected project logos" />
     </TestimonialsSection>
     <AboutSection />
     <FAQSection id="faq" items={p.faqs} openFirst>
       <Fragment slot="description">
         If you can't find what you're looking for,
-        <a href="/contact/" class="portfolio-faq__link portfolio__link">get in touch</a>.
+        <a href="/contact/" class="portfolio-faq__link portfolio__link">
+          get in touch
+        </a>
+        .
       </Fragment>
     </FAQSection>
 

@@ -1,5 +1,5 @@
 ---
-import { BriefcaseBusiness, FolderCheck, GraduationCap, MapPin, Star, Users } from "lucide-react";
+import { BriefcaseBusiness, FolderCheck, Users } from "lucide-react";
 import p from "../../../data/portfolio.json";
 import Asset from "../../portfolio/Asset.astro";
 import SectionHeader from "../../portfolio/SectionHeader.astro";
@@ -11,13 +11,9 @@ const marks = {
 };
 const markedPhrases = /(React frontends|on a phone|before handoff)/g;
 const stats = Object.fromEntries(p.about.awards.map(({ label, value }) => [label, value]));
-const [degree, university] = p.about.education.split(", ");
 const studioTags = [
   { id: "experience", icon: BriefcaseBusiness, label: `${stats.Experience} experience` },
-  { id: "location", icon: MapPin, label: p.profile.location },
-  { id: "education", icon: GraduationCap, label: degree, detail: university },
   { id: "projects", icon: FolderCheck, label: `${stats["Projects delivered"]} projects delivered` },
-  { id: "rating", icon: Star, label: `${stats.Rating} rating` },
   { id: "clients", icon: Users, label: `${stats["Happy clients"]} happy clients` },
 ];
 ---
@@ -70,15 +66,14 @@ const studioTags = [
             src="/ayoub-about-v4.jpg"
             optimizeWidths={[480, 800]}
             sizes="(min-width: 920px) 38vw, 90vw"
-            alt={`${p.profile.name}, web developer and SEO specialist`}
+            alt={`${p.profile.name}, web developer`}
             class="home-portrait"
           />
-          {studioTags.map(({ id, icon: Icon, label, detail }) => (
+          {studioTags.map(({ id, icon: Icon, label }) => (
             <span class:list={["home-about__float", `home-about__float--${id}`]}>
               <Icon className="home-about__float-icon" size={16} aria-hidden="true" />
               <span>
                 {label}
-                {detail && <small class="home-about__float-detail">{detail}</small>}
               </span>
             </span>
           ))}

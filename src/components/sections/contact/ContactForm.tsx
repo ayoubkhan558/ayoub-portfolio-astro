@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import { ArrowUpRight } from "lucide-react";
-import { shakeInvalidFields, stopFieldShake } from "../../effects/fieldShake";
 import {
   useForm,
   type FieldPath,
   type SubmitErrorHandler,
   type SubmitHandler,
 } from "react-hook-form";
+import * as yup from "yup";
 
 import { serviceCards } from "../../../data/serviceCatalog";
+import { shakeInvalidFields, stopFieldShake } from "../../effects/fieldShake";
 
 export const projectTypes = serviceCards.map((service) => service.name);
 

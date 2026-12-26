@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
+
 import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
 
-import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type portfolio from "@/data/portfolio.json";
 
@@ -10,23 +11,28 @@ export function Hero({
   portrait,
 }: {
   data: typeof portfolio;
-  portrait: ReactNode;
+  portrait?: ReactNode;
 }) {
   return (
     <section
       className="section-spacing section-spacing--hero"
       aria-labelledby="hero-heading"
-  >
+    >
       <div className="container hero">
         <div className="hero-copy">
           <span className="availability">
             <i className="availability__dot" aria-hidden="true" />
             {data.profile.availability}
           </span>
-          <h1 className="hero__title portfolio__heading portfolio__heading--page" id="hero-heading">
+          <h1
+            className="hero__title portfolio__heading portfolio__heading--page"
+            id="hero-heading"
+          >
             {data.hero.headlineLineOne} {data.hero.headlineLineTwo}
           </h1>
-          <p className="portfolio__paragraph portfolio__paragraph--lead hero__description">{data.hero.subheadline}</p>
+          <p className="portfolio__paragraph portfolio__paragraph--lead hero__description">
+            {data.hero.subheadline}
+          </p>
           <div className="hero__actions">
             <Button asChild className="button">
               <a className="portfolio__link" href="/contact/">
@@ -76,7 +82,7 @@ export function Hero({
                 {data.profile.name}
               </h2>
               <p className="hero-profile-role hero-profile-identity__description portfolio__paragraph">
-                Web Developer & SEO Specialist
+                {data.profile.role}
               </p>
               <p className="hero-profile-identity__description portfolio__paragraph">
                 {data.profile.location}
@@ -86,7 +92,7 @@ export function Hero({
           <div className="hero-capabilities">
             <span className="hero-capabilities__label">React & Next.js</span>
             <span className="hero-capabilities__label">WordPress</span>
-            <span className="hero-capabilities__label">Full-cycle SEO</span>
+            <span className="hero-capabilities__label">Practical SEO</span>
           </div>
           <div className="hero-profile-metrics">
             {data.hero.trustMetrics.map((m) => (

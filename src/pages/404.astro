@@ -1,22 +1,191 @@
 ---
-import Intro from "../components/portfolio/Intro.astro";
 import Layout from "../layouts/PortfolioLayout.astro";
 import "../styles/not-found.scss";
 ---
 
 <Layout title="Page not found" recovery>
-  <div class="portfolio-background">
-    <Intro
-      title="Page not found"
-    >
-      <div class="page-intro__actions">
-        <a class="button portfolio__link" href="/">
-          Back home →
-        </a>
-        <a class="button button--outline portfolio__link" href="/projects/">
-          Explore projects
-        </a>
+  <section
+    class="portfolio-background recovery-page"
+    aria-labelledby="recovery-title"
+  >
+    <div class="container recovery-page__grid">
+      <div class="recovery-page__copy">
+        <span class="eyebrow">404 — Page not found</span>
+        <h1
+          id="recovery-title"
+          class="portfolio__heading portfolio__heading--page"
+        >
+          Looks like you've taken a wrong turn.
+        </h1>
+        <p class="portfolio__paragraph portfolio__paragraph--lead">
+          This page may have moved or no longer exists. Let's get you back to
+          something useful.
+        </p>
+        <div class="recovery-page__actions">
+          <a class="button portfolio__link" href="/">
+            Back to home <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button--outline portfolio__link" href="/projects/">
+            Explore projects
+          </a>
+        </div>
+        <nav class="recovery-page__links" aria-label="Other useful pages">
+          <a class="text-link portfolio__link" href="/services/">
+            Services
+          </a>
+          <a class="text-link portfolio__link" href="/case-studies/">
+            Case studies
+          </a>
+          <a class="text-link portfolio__link" href="/contact/">
+            Contact
+          </a>
+        </nav>
       </div>
-    </Intro>
-  </div>
+      <div class="recovery-art" data-recovery-art aria-hidden="true">
+        <svg
+          viewBox="0 0 520 420"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          focusable="false"
+        >
+          <defs>
+            <pattern
+              id="recovery-grid"
+              width="24"
+              height="24"
+              patternUnits="userSpaceOnUse"
+            >
+              <path d="M24 0H0V24" stroke="currentColor" opacity=".13" />
+            </pattern>
+            <linearGradient id="recovery-window" x2="1" y2="1">
+              <stop stop-color="var(--card)" />
+              <stop offset="1" stop-color="var(--muted)" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="1"
+            y="1"
+            width="518"
+            height="418"
+            rx="24"
+            fill="url(#recovery-grid)"
+          />
+          <circle
+            cx="264"
+            cy="206"
+            r="160"
+            stroke="currentColor"
+            opacity=".15"
+            stroke-dasharray="3 8"
+          />
+          <circle
+            cx="264"
+            cy="206"
+            r="112"
+            stroke="currentColor"
+            opacity=".12"
+          />
+          <g class="recovery-art__motion">
+            <rect
+              x="100"
+              y="80"
+              width="320"
+              height="235"
+              rx="20"
+              fill="url(#recovery-window)"
+              stroke="currentColor"
+              stroke-opacity=".45"
+            />
+            <path d="M100 120H420" stroke="currentColor" stroke-opacity=".25" />
+            <g fill="currentColor" opacity=".48">
+              <circle cx="121" cy="100" r="4" />
+              <circle cx="135" cy="100" r="4" />
+              <circle cx="149" cy="100" r="4" />
+            </g>
+            <rect
+              x="173"
+              y="93"
+              width="194"
+              height="14"
+              rx="7"
+              fill="currentColor"
+              opacity=".09"
+            />
+            <text
+              x="260"
+              y="211"
+              text-anchor="middle"
+              fill="currentColor"
+              font-size="84"
+              font-family="var(--heading-font-family)"
+              font-weight="700"
+              letter-spacing="-7"
+            >
+              404
+            </text>
+            <path
+              d="M193 239H327"
+              stroke="currentColor"
+              opacity=".18"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M223 254H297"
+              stroke="currentColor"
+              opacity=".12"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <g
+              class="recovery-art__search"
+              stroke="var(--link-accent)"
+              stroke-width="7"
+              stroke-linecap="round"
+            >
+              <circle cx="360" cy="277" r="35" fill="var(--card)" />
+              <path d="m385 302 34 34" />
+              <path d="M346 277h28" stroke-width="3" stroke-dasharray="4 5" />
+            </g>
+          </g>
+          <g
+            class="recovery-art__spark"
+            stroke="var(--link-accent)"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M70 153v20m-10-10h20M439 59v24m-12-12h24M77 337v16m-8-8h16" />
+            <circle cx="452" cy="231" r="4" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  const art = document.querySelector<HTMLElement>("[data-recovery-art]");
+  const interactive = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+  if (art) {
+    const reset = () => {
+      art.style.setProperty("--tilt-x", "0deg");
+      art.style.setProperty("--tilt-y", "0deg");
+    };
+    art.addEventListener("pointermove", (event) => {
+      if (!interactive.matches) return;
+      const bounds = art.getBoundingClientRect();
+      art.style.setProperty(
+        "--tilt-x",
+        `${((event.clientY - bounds.top) / bounds.height - 0.5) * -9}deg`,
+      );
+      art.style.setProperty(
+        "--tilt-y",
+        `${((event.clientX - bounds.left) / bounds.width - 0.5) * 9}deg`,
+      );
+    });
+    art.addEventListener("pointerleave", reset);
+    interactive.addEventListener("change", reset);
+  }
+</script>

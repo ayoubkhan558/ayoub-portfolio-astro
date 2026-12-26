@@ -67,3 +67,31 @@
   box-shadow: 0 2px 8px var(--shadow-subtle-color);
   max-width: calc(100% - 32px);
 }
+
+// Shared review portrait, including a fallback for clients without a photo.
+.testimonial__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+
+.testimonial__avatar .portfolio__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--background);
+}
+
+.testimonial__avatar .portfolio__image[hidden] {
+  display: none;
+}

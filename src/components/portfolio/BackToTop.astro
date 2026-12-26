@@ -10,7 +10,7 @@ const label = downTarget ? "Scroll down" : "Scroll up";
 <a
   href={downTarget ?? "#page-top"}
   class:list={["hero-scroll", "portfolio__link", !downTarget && "hero-scroll--up"]}
-  aria-label={downTarget ? label : "Back to top"}
+  aria-label={downTarget ? "Scroll down, scroll down" : "Scroll up, scroll up — back to top"}
   data-back-to-top
   data-scroll-down-target={downTarget}
 >
@@ -56,7 +56,7 @@ const label = downTarget ? "Scroll down" : "Scroll up";
       control.classList.toggle("is-visible", scrolled);
       control.hidden = !visible;
       control.href = up ? "#page-top" : downTarget!;
-      control.setAttribute("aria-label", up ? "Back to top" : "Scroll down");
+      control.setAttribute("aria-label", up ? "Scroll up, scroll up — back to top" : "Scroll down, scroll down");
       const direction = up ? "UP" : "DOWN";
       const text = `SCROLL ${direction} • SCROLL ${direction} • `;
       if (ringText && ringText.textContent !== text) ringText.textContent = text;

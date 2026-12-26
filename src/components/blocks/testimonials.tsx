@@ -1,4 +1,4 @@
-import { Quote, UserRound } from "lucide-react";
+import { ChevronDown, Quote, UserRound } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -46,20 +46,29 @@ export function Testimonials({ data, journal }: { data: typeof portfolio; journa
     const remaining = reviews.filter((review) => !featuredIds.includes(review.id));
     const renderQuote = (review: (typeof reviews)[number]) => (
           <figure className="review-journal__entry" key={review.id} id={review.id}>
+            <div className="review-journal__body">
+              <Quote className="review-journal__icon" size={22} aria-hidden="true" />
+              <blockquote className="review-journal__quote">{review.quote}</blockquote>
+            </div>
             <figcaption className="review-journal__person">
               <ReviewPortrait src={review.avatar} />
-              <div><strong className="review-journal__author">{review.name}</strong><p className="review-journal__role portfolio__paragraph">{review.role}</p></div>
+              <div className="review-journal__identity">
+                <strong className="review-journal__author">{review.name}</strong>
+                <p className="review-journal__role portfolio__paragraph">{review.role}</p>
+              </div>
             </figcaption>
-            <blockquote className="review-journal__quote">{review.quote}</blockquote>
           </figure>
     );
     return (
-      <div>
+      <div className="review-journal">
         {featured.map(renderQuote)}
         {remaining.length > 0 && (
           <details className="review-journal__more">
-            <summary className="review-journal__toggle">Read {remaining.length} more testimonials</summary>
-            {remaining.map(renderQuote)}
+            <summary className="review-journal__toggle">
+              <span>Read {remaining.length} more testimonials</span>
+              <ChevronDown className="review-journal__toggle-icon" size={18} aria-hidden="true" />
+            </summary>
+            <div className="review-journal__additional">{remaining.map(renderQuote)}</div>
           </details>
         )}
       </div>

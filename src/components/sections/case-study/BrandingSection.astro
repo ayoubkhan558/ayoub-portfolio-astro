@@ -22,7 +22,7 @@ const { study } = Astro.props;
           <Asset
             src={study.branding.logoImage}
             alt={`${study.client} logo`}
-            class="branding-logo"
+            class={study.branding.logoOnLight ? "branding-logo branding-logo--light-tile" : "branding-logo"}
           />
         )}
         <strong class="brand-preview__value">{study.branding.logoMark}</strong>

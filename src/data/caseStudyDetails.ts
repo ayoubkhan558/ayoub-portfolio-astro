@@ -17,7 +17,7 @@ export type CaseStudyDetailData = {
   urlLabel: string;
   liveUrl: string;
   company?: string;
-  timeline: string;
+  timeline?: string;
   caseType: string;
   listing: {
     tag: string;
@@ -58,6 +58,7 @@ export type CaseStudyDetailData = {
     text: string;
     logoMark: string;
     logoImage?: string;
+    logoOnLight?: boolean;
     clientImage?: string;
     fontName: string;
     fontFamilies?: string[];
@@ -70,7 +71,7 @@ export type CaseStudyDetailData = {
   };
   desktopPages: Array<{ name: string; type: string }>;
   responsiveBenefits: string[];
-  testimonial: {
+  testimonial?: {
     quote: string;
     author: string;
     meta: string;

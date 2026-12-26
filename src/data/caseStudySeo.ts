@@ -3,6 +3,12 @@ export const caseStudySeo: Record<
   string,
   { title: string; h1: string; description: string }
 > = {
+  vitomeal: {
+    title: "Shopify to WordPress Ecommerce Migration | VitoMeal",
+    h1: "Shopify to WordPress migration for VitoMeal",
+    description:
+      "Case study: VitoMeal's nutrition, wellness and skincare ecommerce store migrated from Shopify to WordPress using Bricks Builder and Advanced Custom Fields.",
+  },
   "rejuvenated-knives": {
     title: "PHP to WordPress Bricks Builder Migration",
     h1: "PHP to WordPress migration for Rejuvenated Knives",

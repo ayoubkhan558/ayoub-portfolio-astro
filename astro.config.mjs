@@ -1,9 +1,9 @@
-import { loadEnv } from "vite";
-import { ask } from "./api/mini-ayoub.mjs";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { loadEnv } from "vite";
 
+import { ask } from "./api/mini-ayoub.mjs";
 import portfolio from "./src/data/portfolio.json" with { type: "json" };
 export default defineConfig({
   site: process.env.SITE_URL || portfolio.profile.website,
@@ -35,7 +35,8 @@ export default defineConfig({
       },
     }],
     optimizeDeps: {
-      // Pre-bundle common island dependencies and leave opt-in effects to their dynamic imports.
+      // Pre-bundle lazy islands and effects too: discovering them on the first
+      // scroll can invalidate dependency URLs that the open page already uses.
       include: [
         "react",
         "react-dom",
@@ -46,6 +47,11 @@ export default defineConfig({
         "react-hook-form",
         "@hookform/resolvers/yup",
         "yup",
+        "matter-js",
+        "embla-carousel-react",
+        "clsx",
+        "@radix-ui/react-slot",
+        "class-variance-authority",
       ],
     },
   },

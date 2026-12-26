@@ -166,6 +166,10 @@
   min-width: 0;
 }
 
+.home-testimonials-section .logo-strip {
+  margin-block-end: clamp(24px, 3vw, 40px);
+}
+
  /* Maintain the same portrait footprint whether the client photo loads or falls back. */
 .reviews-slider__controls {
   justify-content: center;
